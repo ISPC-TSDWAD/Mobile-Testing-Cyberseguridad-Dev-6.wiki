@@ -125,6 +125,6 @@ Las historias de usuario de la aplicacion movil se derivan de los requerimientos
 | **#TK15** | Agregar `contentDescription`, areas tactiles de 48 dp y etiquetas `labelFor` en todas las pantallas | HUM-09 | Roni Duncan Gonzales Martinez |
 | **#TK16** | Configurar `network_security_config.xml` prohibiendo trafico en texto plano | HUM-11 | Jonathan Guillen |
 | **#TK17** | Grabar el video de recorrido de navegabilidad de hasta cinco minutos | HUM-02 | Gonzalo Velasco |
-| **#TK18** | Documentar las capturas de las Activities en el ANEXO II del IEEE 830 | HUM-02 | Daniela Salvo |
+| **#TK18** | Documentar las capturas de las Activities en el ANEXO II de la documentacion formal | HUM-02 | Daniela Salvo |
 | **#TK19** | Redactar el Plan de Pruebas y planificar los doce casos de prueba | HUM-09 | Roni Duncan Gonzales Martinez |
 | **#TK20** | Publicar las paginas de la Wiki: Home, Historias de Usuario, Requerimientos, Scrum, Testing, Ciberseguridad y Arquitectura | — | Gonzalo Velasco |

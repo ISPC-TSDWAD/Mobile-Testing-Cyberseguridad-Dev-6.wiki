@@ -140,6 +140,6 @@ En el Sprint 1 no se registran defectos porque la planilla se entrega en estado 
 | Evidencia | Ubicacion |
 |:---|:---|
 | Video de recorrido de navegabilidad (max. 5 min) | *(pegar enlace)* |
-| Capturas de las Activities | ANEXO II del documento IEEE 830 |
+| Capturas de las Activities | [ANEXO II de la documentacion formal](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/EduTools_Documentacion_formal_Mobile_Ev2.md#anexo-ii--capturas-de-las-activities) |
 | Planilla de casos de prueba en formato hoja de calculo | *(pegar enlace a Google Sheets)* |
 | Tablero Kanban con los casos y defectos | *(pegar enlace al Project del repositorio)* |

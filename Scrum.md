@@ -143,7 +143,7 @@ La definimos en la Planning y la revisamos punto por punto en la Review.
 - [x] La rama de entrega contiene el codigo y la documentacion solicitada.
 - [x] La Wiki tiene publicadas las paginas de Home, Historias de Usuario, Requerimientos, Scrum, Testing y Ciberseguridad.
 - [x] El Plan de Pruebas tiene sus doce casos planificados, con precondicion, pasos y resultado esperado.
-- [ ] El ANEXO II del IEEE 830 contiene las capturas de las diez Activities.
+- [ ] El ANEXO II de la documentacion formal contiene las capturas de las diez Activities.
 - [ ] El video de recorrido de navegabilidad esta grabado y enlazado.
 - [ ] El tablero Kanban tiene los Issues `#US` y `#TK` distribuidos en sus columnas.
 

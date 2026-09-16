@@ -22,7 +22,7 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 - **Arquitectura de la aplicacion:** [Arquitectura](Arquitectura) — mapa de navegacion, traspaso de datos y mapeo contra la API.
 - **Plan de Pruebas y casos:** [Testing](Testing)
 - **Politicas de seguridad y JWT:** [Ciberseguridad](Ciberseguridad)
-- **Especificacion IEEE 830:** *(pegar enlace del documento con permiso de comentador)*
+- **Documentacion formal del proyecto:** [EduTools_Documentacion_formal_Mobile_Ev2.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/EduTools_Documentacion_formal_Mobile_Ev2.md) — alcance, requisitos, historias, ANEXO I de trazabilidad con el cliente web y ANEXO II de capturas.
 - **Modelo Relacional (Sprint 0):** [modelo_relacional.md](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6/blob/main/docs/modelo_relacional.md)
 - **DER - Notacion Chen (Sprint 0):** [der_chen.md](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6/blob/main/docs/der_chen.md)
 - **Configuracion de Entorno:** Instrucciones completas en el [README.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6)
@@ -73,7 +73,7 @@ Los roles rotan por modulo. En Programador Web el Scrum Master fue Jonathan; en 
 | **Gonzalo Velasco** | Scrum Master / Developer | Modulo de recursos, modelos serializables, gestion de la Wiki y consolidacion de ramas. |
 | **Jonathan Guillen** | Lider Tecnico / Developer | Configuracion Gradle, manifiesto, politica de seguridad de red y code reviews. |
 | **Ale Corva** | Developer | `BaseActivity`, jerarquia de navegacion, pantalla de acceso y menu principal. |
-| **Daniela Salvo** | Technical Writer & Designer | Design tokens institucionales, modulo de usuarios y ANEXO II del IEEE 830. |
+| **Daniela Salvo** | Technical Writer & Designer | Design tokens institucionales, modulo de usuarios y ANEXO II de capturas. |
 | **Gerardo Romero** | Developer | Multimedia, contacto, pantalla institucional e iconografia vectorial. |
 | **Roni Duncan Gonzales Martinez** | QA Tester | Plan de Pruebas, casos de prueba, accesibilidad y compatibilidad con API 21. |
 

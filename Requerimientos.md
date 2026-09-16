@@ -1,6 +1,6 @@
 # Requerimientos del Sistema
 
-Requerimientos del cliente movil **EduTools Mobile**. Los que vienen del relevamiento del Sprint 0 mantienen su trazabilidad con el documento IEEE 830 del proyecto web; los que nacen de la condicion de aplicacion movil se marcan como propios.
+Requerimientos del cliente movil **EduTools Mobile**. Los que vienen del relevamiento del Sprint 0 mantienen su trazabilidad con la documentacion formal del proyecto web; los que nacen de la condicion de aplicacion movil se marcan como propios. La correspondencia completa entre unos y otros esta en el ANEXO I de la [documentacion formal del cliente movil](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/EduTools_Documentacion_formal_Mobile_Ev2.md).
 
 ## Requerimientos Funcionales (RF)
 
