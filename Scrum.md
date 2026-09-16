@@ -98,7 +98,7 @@ En esta seccion documentamos el seguimiento de nuestras reuniones agiles como eq
 - Plan de Pruebas con sus doce casos planificados y el formato de reporte de bugs, listos para ejecutarse sobre la funcionalidad integrada del Sprint 2.
 - Documentacion de Ciberseguridad con las politicas del cliente movil y la fundamentacion de JWT.
 
-**Demostracion:** [video de recorrido de navegabilidad](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/video/recorrido-navegabilidad.mp4) (1 min 23 s)
+**Demostracion:** [video de recorrido de navegabilidad](https://drive.google.com/file/d/193K4IP9BwwjeN6Mn-tMd8QOG3UiY6Efv/view?usp=drive_link) (1 min 23 s)
 
 **Pendientes que quedan asentados:**
 - El `.mp4` de la guia multimedia no llego a entrar en el Sprint. La pantalla queda avisando que falta el archivo, sin romper.
