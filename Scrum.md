@@ -1,6 +1,6 @@
 # Bitacora de Ceremonias Scrum
 
-En esta seccion documentamos el seguimiento de nuestras reuniones agiles como equipo **DEV6** durante el desarrollo de **EduTools Mobile**. Las Dailies las hacemos por videollamada corta y, cuando alguien no llega por horario laboral, deja su parte escrita en el grupo y se vuelca aca.
+En esta seccion documentamos el seguimiento de nuestras reuniones agiles como equipo **DEV6** durante el desarrollo de **EduTools Mobile**. Las Dailies las hacemos por videollamada corta y, cuando alguien no llega, deja su parte escrita en el grupo y se vuelca aca.
 
 ---
 
@@ -12,72 +12,72 @@ En esta seccion documentamos el seguimiento de nuestras reuniones agiles como eq
 **Participantes:** Gonzalo (Scrum Master), Jonathan, Ale, Daniela, Gerardo, Roni.
 **Objetivo del Sprint:** Dejar armada la estructura de navegacion completa de la app Android, con las diez Activities alcanzables desde el Home y el traspaso de informacion funcionando, mas el Plan de Pruebas y la documentacion de Ciberseguridad. Sin integracion con la API todavia.
 
-**Resumen de la reunion:**
-- Arrancamos leyendo el enunciado del ABP y separando los entregables por materia, porque este Sprint toca cuatro: Aplicaciones Moviles, Testeador de Software, Ciberseguridad y Proyecto Integrador II.
-- *Gonzalo* planteo reutilizar el backend Django y el modelo de datos del Sprint 0 en vez de rehacerlos. Nadie se opuso, pero *Jonathan* pidio dejar documentada la trazabilidad entre las HU web y las moviles para que el corrector no piense que es contenido copiado sin criterio. De ahi salio el prefijo `HUM`.
-- Se estimo con Planning Poker sobre Fibonacci. Las unicas dos que generaron discusion fueron HUM-04 (traspaso de datos) y HUM-09 (accesibilidad), que arrancaron con votos de 3 y 8 y cerraron en 5 despues de que *Roni* explicara todo lo que entra en accesibilidad ademas del `contentDescription`.
-- *Roni* pidio quedarse con QA en lugar de tomar pantallas, porque le interesa la materia de Testeador y queria armar el Plan de Pruebas en serio.
-- *Daniela* se ofrecio para los design tokens y el ANEXO II de capturas, y aviso que iba a necesitar las pantallas terminadas antes del 12 para poder capturarlas.
-- Cerramos con el reparto de las tareas `#TK01` a `#TK20` y el compromiso de 36 SP.
+**Punto de partida.** EduTools Mobile es el cliente Android de la aplicacion web que ya construimos en el modulo Programador Web. El backend Django, el modelo de datos y la API REST vienen de ahi y no se discuten en este Sprint: el trabajo es llevar esa misma aplicacion al telefono.
 
-**Decisiones tecnicas que salieron de la Planning:**
-- **Java y no Kotlin.** La catedra lo pide explicito en el enunciado, no hubo debate.
-- **Activities y no Navigation Component.** *Ale* propuso Navigation Component porque es lo que se usa hoy, pero *Jonathan* argumento que el enunciado evalua la relacion padre-hijo entre pantallas y que con `parentActivityName` en el manifiesto eso queda declarado y visible para el corrector. Se acepto la propuesta de Jonathan.
-- **`Serializable` y no `Parcelable`.** Sabemos que `Parcelable` rinde mejor, pero los objetos que pasamos son chicos y `Serializable` se lee mas claro en la defensa. Queda anotado como deuda tecnica por si el Sprint 2 mueve listas grandes.
-- **`DatosDemo` como fuente unica de datos estaticos.** La idea es que los modelos espejen exactamente la respuesta de la API, asi el Sprint 2 solo cambia el origen y no toca los adapters.
-- **`minSdk 21`.** Nos obliga a verificar APIs antes de usarlas, pero entra en el requerimiento de compatibilidad.
+**Resumen de la reunion:**
+- Leimos el enunciado del ABP y separamos los entregables por materia, porque este Sprint toca cuatro: Aplicaciones Moviles, Testeador de Software, Ciberseguridad y Proyecto Integrador II.
+- Derivamos las historias moviles de las del proyecto web, con el prefijo `HUM` para mantener la trazabilidad entre unas y otras.
+- Estimamos con Planning Poker sobre la secuencia de Fibonacci.
+- Repartimos las tareas `#TK01` a `#TK20` y cerramos el compromiso en 36 SP.
+
+**Decisiones tecnicas del Sprint:**
+- **Java.** Lo pide el enunciado de forma explicita.
+- **Activities con `parentActivityName`, en lugar de Navigation Component.** El enunciado evalua la relacion padre-hijo entre pantallas, y declararla en el manifiesto la deja visible.
+- **`Serializable` para el traspaso entre Activities.** Los objetos que movemos son chicos. Queda anotado como deuda tecnica el pase a `Parcelable` si el Sprint 2 mueve listas grandes.
+- **`DatosDemo` como fuente de datos estaticos.** Los modelos espejan campo por campo los serializers de Django, asi el Sprint 2 solo cambia el origen de los datos y no toca los adapters.
+- **`minSdk 21`,** por el requerimiento de compatibilidad de la catedra.
 
 ---
 
 ### Daily Standups (Sprint 1 - Semana 1)
 
 #### Daily 1 — 03/09
-- **Jonathan:** Ayer arme el proyecto en Android Studio con el paquete `ar.edu.ispc.edutools` y `minSdk 21`. Hoy sigo con el `app/build.gradle` y las dependencias de Material, RecyclerView y CardView. Sin bloqueos.
-- **Ale:** Todavia no arranque con codigo, estuve leyendo como funciona `parentActivityName`. Hoy empiezo con la `BaseActivity`. Bloqueo: necesito que Jonathan suba el proyecto base para no armar uno propio en paralelo.
-- **Gonzalo:** Revise los serializers de Django del Sprint 0 para copiar los campos exactos. Hoy escribo `Recurso` y `UsuarioItem`. Sin bloqueos.
-- **Daniela:** Saque los colores institucionales de la hoja de estilos de Canvas. Hoy los paso a `colors.xml` y verifico contraste.
-- **Gerardo:** Nada todavia, tuve turno laboral. Hoy arranco a mirar como se usa `VideoView`.
-- **Roni:** Estuve leyendo el material de Testeador para el formato del Plan de Pruebas. Hoy armo el indice y el alcance.
+- **Jonathan:** Proyecto creado en Android Studio con el paquete `ar.edu.ispc.edutools` y `minSdk 21`. Hoy sigo con `app/build.gradle` y las dependencias de Material, RecyclerView y CardView.
+- **Ale:** Hoy arranco con `BaseActivity`. Necesito el proyecto base de Jonathan para no armar uno en paralelo.
+- **Gonzalo:** Revise los serializers del backend para copiar los campos exactos. Hoy escribo `Recurso` y `UsuarioItem`.
+- **Daniela:** Hoy paso los colores institucionales a `colors.xml` y verifico contraste.
+- **Gerardo:** Hoy arranco con la Activity de multimedia.
+- **Roni:** Hoy armo el indice y el alcance del Plan de Pruebas.
 
 #### Daily 2 — 05/09
-- **Jonathan:** Termine la configuracion de Gradle y el manifiesto con las diez Activities declaradas. Tambien deje el `network_security_config.xml` prohibiendo trafico en texto plano. Hoy hago review de lo que suba Ale.
-- **Ale:** `BaseActivity` lista, con la Toolbar y el Up centralizados asi no repetimos codigo en cada pantalla. Hoy maqueto `LoginActivity`. Sin bloqueos.
-- **Gonzalo:** Modelos terminados y `DatosDemo` cargado con seis recursos y seis usuarios de ejemplo. Hoy arranco con `RecursoAdapter` y el RecyclerView.
-- **Daniela:** Los tokens estan en `colors.xml` y `themes.xml`. Encontre un problema: el color secundario institucional sobre fondo blanco da 3.8:1 y no llega a AA. Lo oscurezco dos tonos y lo consulto con Roni.
-- **Gerardo:** Arranque los iconos vectoriales. Voy a hacerlos propios en vez de bajar los de Material, para no tener problema de licencia en la defensa.
-- **Roni:** Plan de Pruebas con objetivo, alcance y criterios de entrada y salida. Hoy sigo con la clasificacion de defectos. Bloqueo: sin pantallas no puedo escribir los pasos de los casos, voy a dejarlos planteados y los completo cuando esten.
+- **Jonathan:** Configuracion de Gradle terminada y manifiesto con las diez Activities declaradas. Tambien quedo el `network_security_config.xml` prohibiendo trafico en texto plano.
+- **Ale:** `BaseActivity` lista, con la Toolbar y la navegacion Up centralizadas para no repetir codigo en cada pantalla. Hoy maqueto `LoginActivity`.
+- **Gonzalo:** Modelos terminados y `DatosDemo` cargado con seis recursos y seis usuarios. Hoy arranco `RecursoAdapter` y el RecyclerView.
+- **Daniela:** Tokens en `colors.xml` y `themes.xml`. El secundario sobre fondo blanco no llegaba a AA, lo oscureci y ahora pasa.
+- **Gerardo:** Iconos vectoriales en curso, los hacemos propios para no depender de licencias de terceros.
+- **Roni:** Plan de Pruebas con objetivo, alcance y criterios de entrada y salida. Sin pantallas terminadas dejo los pasos de los casos planteados y los completo despues.
 
 #### Daily 3 — 08/09
-- **Jonathan:** Aprobe el PR de Ale. Aviso para todos: el `AndroidManifest.xml` lo toco solo yo, si necesitan declarar algo me lo piden, porque si lo editamos tres a la vez el merge va a ser un problema.
-- **Ale:** Login y Home terminados, con las cinco tarjetas de navegacion y el cierre de sesion que limpia la pila. El nombre del usuario viaja del Login al Home por `Intent`. Hoy reviso que todas las pantallas vuelvan bien al padre.
+- **Jonathan:** Review de la rama de Ale hecha. Acordamos que el `AndroidManifest.xml` lo toque una sola persona, para evitar conflictos de merge.
+- **Ale:** Login y Home terminados, con las cinco tarjetas de navegacion y el cierre de sesion que limpia la pila. El nombre del usuario viaja del Login al Home por `Intent`.
 - **Gonzalo:** Listado de recursos andando con RecyclerView. Hoy conecto el detalle y pruebo el traspaso con `Serializable`.
-- **Daniela:** Contraste corregido, ahora da 4.9:1. Hoy arranco `UsuariosActivity` y el adapter.
-- **Gerardo:** Iconos terminados, son ocho vectores. Hoy arranco la Activity de multimedia.
-- **Roni:** Doce casos de prueba planificados en la planilla. Hoy los cruzo contra las HU para ver que no quede ningun requerimiento sin cubrir.
+- **Daniela:** Contraste corregido. Hoy arranco `UsuariosActivity` y su adapter.
+- **Gerardo:** Ocho vectores terminados entre iconos e imagen institucional.
+- **Roni:** Doce casos planificados. Hoy los cruzo contra las HU para que no quede requerimiento sin cubrir.
 
 ---
 
 ### Daily Standups (Sprint 1 - Semana 2)
 
 #### Daily 4 — 10/09
-- **Gonzalo:** Detalle de recurso andando, pasa titulo, tipo, categoria, asignatura, descripcion y autor. Hoy hago el formulario de alta con los tres Spinner.
-- **Ale:** Recorri las diez pantallas con el boton de atras y con la flecha de la Toolbar, las dos hacen lo mismo. Encontre que Perfil de Usuario volvia al Home en vez de al listado, ya lo corregi en el manifiesto con Jonathan.
-- **Daniela:** Listado de usuarios y perfil terminados. Puse el estado como texto ademas del color, porque Roni marco que solo con color no pasa accesibilidad.
-- **Gerardo:** Multimedia con `VideoView` y `MediaController`. Problema: no tenemos el mp4 todavia. Deje la pantalla mostrando un aviso si el archivo no esta, asi no crashea.
-- **Jonathan:** Hoy me pongo con la revision de las ramas y a preparar el merge a `develop`.
-- **Roni:** Los casos quedan planificados, la ejecucion formal va en el Sprint 2 cuando haya funcionalidad integrada. Igual estuve haciendo recorridos exploratorios sobre lo que ya esta y salieron dos observaciones de accesibilidad, las cargo como Issues.
+- **Gonzalo:** Detalle de recurso andando, recibe titulo, tipo, categoria, asignatura, descripcion y autor. Hoy hago el formulario de alta con los tres Spinner.
+- **Ale:** Recorri las diez pantallas con el boton de atras y con la flecha de la Toolbar. Corregi en el manifiesto un padre mal declarado.
+- **Daniela:** Listado de usuarios y perfil terminados. El estado va como texto ademas de color, porque solo con color no pasa accesibilidad.
+- **Gerardo:** Multimedia con `VideoView` y `MediaController`. El mp4 todavia no esta, asi que la pantalla avisa si falta el archivo en lugar de romper.
+- **Jonathan:** Hoy reviso las ramas y preparo el merge a `develop`.
+- **Roni:** Los casos quedan planificados, la ejecucion formal va en el Sprint 2 cuando haya funcionalidad integrada. De los recorridos exploratorios salieron dos observaciones de accesibilidad, las cargo como Issues.
 
 #### Daily 5 — 12/09
-- **Gerardo:** Contacto y Quienes Somos terminadas. Los cuatro campos del formulario abren el teclado que corresponde a cada tipo de dato.
-- **Roni:** Probe la app en un emulador con API 21. Instala y se recorre completo. Una sola cosa: el icono de la app no se ve bien en algunos launchers viejos porque es un vector, habria que generar los `mipmap` con Image Asset.
-- **Daniela:** Necesito las pantallas finales hoy para capturar el ANEXO II. Gerardo ya me paso las suyas.
+- **Gerardo:** Contacto y Quienes Somos terminadas. Cada campo del formulario abre el teclado que corresponde a su tipo de dato.
+- **Roni:** Probada en emulador con API 21: instala y se recorre completo. El icono de la app no se ve bien en launchers viejos por ser un vector, habria que generar los `mipmap` con Image Asset.
+- **Daniela:** Necesito las pantallas finales para capturar el ANEXO II.
 - **Gonzalo:** Formulario de recurso terminado. Hoy me pongo con la Wiki y el video de navegabilidad.
-- **Ale:** Todo cerrado de mi lado. Me ofrezco para ayudar con lo que falte.
-- **Jonathan:** Hoy reviso que compile todo junto despues del merge.
+- **Ale:** Cerrado de mi lado.
+- **Jonathan:** Hoy verifico que compile todo junto despues del merge.
 
 #### Daily 6 — 15/09 (dia de cierre)
-- **Gonzalo:** Wiki publicada y video grabado. Aviso: la entrega cierra 23:59, el que no pusheo su rama que lo haga ahora.
-- **Jonathan:** Rama integrada y compilando. Un tema para la Retro: `feature/ale-corva` sale del commit inicial, asi que sola no compila porque no tiene el `build.gradle`. Recien con el merge a `develop` queda el proyecto armado.
+- **Gonzalo:** Wiki publicada. Recordatorio de que la entrega cierra 23:59 y quedan ramas sin pushear.
+- **Jonathan:** Integracion compilando. Para la Retro: las ramas `feature/` salen del commit inicial, asi que ninguna compila por separado. Recien con el merge a `develop` queda el proyecto armado.
 - **Roni:** Los doce casos quedaron planificados y la planilla esta en `docs/`. Las columnas de resultado se completan en el Sprint 2.
 - **Daniela, Gerardo, Ale:** Ramas pusheadas.
 
@@ -111,10 +111,10 @@ En esta seccion documentamos el seguimiento de nuestras reuniones agiles como eq
 **Duracion:** 40 min.
 
 **Lo que salio bien:**
-- Centralizar la Toolbar y la navegacion Up en `BaseActivity` nos ahorro repetir el mismo codigo en nueve pantallas. Fue la mejor decision tecnica del Sprint.
-- El acuerdo de que el `AndroidManifest.xml` lo toque una sola persona nos evito los conflictos de merge que habiamos sufrido en el modulo web con el `app.module.ts`.
-- Haber copiado los campos de los serializers de Django tal cual hizo que los modelos del movil calcen sin traducciones raras.
-- Roni levanto los problemas de accesibilidad mientras se desarrollaba y no al final, asi que se corrigieron en el momento.
+- Centralizar la Toolbar y la navegacion Up en `BaseActivity` nos ahorro repetir el mismo codigo en nueve pantallas.
+- El acuerdo de que el `AndroidManifest.xml` lo toque una sola persona nos evito los conflictos de merge que habiamos tenido en el modulo web con el `app.module.ts`.
+- Copiar los campos de los serializers tal cual hizo que los modelos del movil calcen sin traducciones intermedias.
+- Las observaciones de accesibilidad salieron durante el desarrollo y no al final, asi que se corrigieron en el momento.
 
 **Lo que hay que mejorar:**
 - Llegamos al ultimo dia con tres ramas sin pushear. Varios dejaron el commit para el final y eso puso en riesgo el requisito de que todos tengan confirmaciones propias.
@@ -153,7 +153,7 @@ Los tres puntos sin cerrar quedaron asentados en la Review y se arrastran como p
 
 ## Sprint 0: Relevamiento (heredado del modulo Programador Web)
 
-El Sprint 0 se corrio en el repositorio [ModPWeb--Dev6](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6) y dejo el modelo relacional, el script SQL y la API Django validada. No lo repetimos aca: este Sprint parte de ese resultado y lo unico que hicimos fue verificar que el contrato de los endpoints siguiera vigente antes de espejar los modelos en el cliente movil.
+El Sprint 0 se corrio en el repositorio [ModPWeb--Dev6](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6) y dejo el modelo relacional, el script SQL y la API Django validada. No lo repetimos aca: el cliente movil parte de ese resultado y espeja sus modelos.
 
 ---
 *Bitacora mantenida por el equipo DEV6.*
