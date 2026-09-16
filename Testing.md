@@ -141,5 +141,5 @@ En el Sprint 1 no se registran defectos porque la planilla se entrega en estado 
 |:---|:---|
 | Video de recorrido de navegabilidad (max. 5 min) | *(pegar enlace)* |
 | Capturas de las Activities | [ANEXO II de la documentacion formal](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/EduTools_Documentacion_formal_Mobile_Ev2.md#anexo-ii--capturas-de-las-activities) |
-| Planilla de casos de prueba en formato hoja de calculo | *(pegar enlace a Google Sheets)* |
+| Planilla de casos de prueba en formato hoja de calculo | [docs/Test_Cases_Sprint1.csv](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/Test_Cases_Sprint1.csv) |
 | Tablero Kanban con los casos y defectos | *(pegar enlace al Project del repositorio)* |

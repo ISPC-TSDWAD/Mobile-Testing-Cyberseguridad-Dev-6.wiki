@@ -8,8 +8,8 @@
 
 | Documento | Enlace |
 |:---|:---|
-| Documentacion de Ciberseguridad — App EduTools (auditoria OWASP, triada CIA, Plan de Seguridad y Autenticacion) | *(pegar enlace del Google Doc con permiso de comentador)* |
-| PDF descargado del documento anterior | *(pegar enlace del PDF en el repositorio)* |
+| Plan de seguridad del Proyecto Integrador — Evidencia N.2 (datos y principios CIA, clasificacion de datos sensibles, mecanismos de proteccion) | [Documento colaborativo](https://docs.google.com/document/d/16HC2LHAWWaxBdfk89M1nlIFZkRZtYlht/edit) |
+| PDF descargado del documento anterior | [Documentacion_Ciberseguridad_AppEduTools.pdf](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/Documentacion_Ciberseguridad_AppEduTools.pdf) |
 | Curso *Introduccion a la Ciberseguridad* — Cisco Networking Academy, modulos 1 a 3 | *(pegar capturas o certificado de aprobacion)* |
 
 Esta pagina sintetiza el plan de seguridad y lo extiende con las politicas propias del **cliente movil**, que no estaban contempladas en la auditoria del backend.
