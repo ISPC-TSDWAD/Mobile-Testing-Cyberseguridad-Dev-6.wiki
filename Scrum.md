@@ -98,7 +98,7 @@ En esta seccion documentamos el seguimiento de nuestras reuniones agiles como eq
 - Plan de Pruebas con sus doce casos planificados y el formato de reporte de bugs, listos para ejecutarse sobre la funcionalidad integrada del Sprint 2.
 - Documentacion de Ciberseguridad con las politicas del cliente movil y la fundamentacion de JWT.
 
-**Demostracion:** video de recorrido de navegabilidad — *(pegar enlace)*
+**Demostracion:** [video de recorrido de navegabilidad](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/video/recorrido-navegabilidad.mp4) (1 min 23 s)
 
 **Pendientes que quedan asentados:**
 - El `.mp4` de la guia multimedia no llego a entrar en el Sprint. La pantalla queda avisando que falta el archivo, sin romper.
@@ -120,7 +120,7 @@ En esta seccion documentamos el seguimiento de nuestras reuniones agiles como eq
 - Llegamos al ultimo dia con tres ramas sin pushear. Varios dejaron el commit para el final y eso puso en riesgo el requisito de que todos tengan confirmaciones propias.
 - Las ramas `feature/` salen todas del commit inicial, asi que ninguna compila por separado. Para el corrector que clone una rama suelta eso se ve como un proyecto roto.
 - Dependimos de que Daniela esperara las pantallas terminadas para capturar el ANEXO II, y eso la dejo bloqueada casi una semana.
-- El video quedo afuera por no haberlo pedido al inicio.
+- El `.mp4` de la guia multimedia quedo afuera por no haberlo pedido al inicio del Sprint.
 
 **Plan de accion para el Sprint 2:**
 1. Integrar a `develop` a medida que se termina cada tarea, y no todo junto el ultimo dia.
@@ -144,7 +144,7 @@ La definimos en la Planning y la revisamos punto por punto en la Review.
 - [x] La Wiki tiene publicadas las paginas de Home, Historias de Usuario, Requerimientos, Scrum, Testing y Ciberseguridad.
 - [x] El Plan de Pruebas tiene sus doce casos planificados, con precondicion, pasos y resultado esperado.
 - [ ] El ANEXO II de la documentacion formal contiene las capturas de las diez Activities.
-- [ ] El video de recorrido de navegabilidad esta grabado y enlazado.
+- [x] El video de recorrido de navegabilidad esta grabado y enlazado.
 - [ ] El tablero Kanban tiene los Issues `#US` y `#TK` distribuidos en sus columnas.
 
 Los tres puntos sin cerrar quedaron asentados en la Review y se arrastran como primera tarea del Sprint 2.
