@@ -66,7 +66,7 @@ Mobile-Testing-Cyberseguridad-Dev-6/
 
 ## Equipo DEV6 - Roles y Responsabilidades
 
-Los roles rotan por modulo. En Programador Web el Scrum Master fue Jonathan; en este modulo lo toma Gonzalo.
+Los roles rotan por modulo. En Programador Web el Scrum Master fue Ale y Jonathan ocupo el rol de Product Owner y Lider Tecnico; en este modulo la facilitacion la toma Gonzalo.
 
 | Integrante | Rol Principal | Enfoque |
 | :--- | :--- | :--- |
