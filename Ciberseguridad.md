@@ -53,7 +53,7 @@ Razones concretas:
 
 1. **Sin estado en el servidor.** El token se valida verificando su firma, no consultando la base de datos. El backend escala horizontalmente sin sesiones compartidas.
 2. **Independiente del transporte de cookies.** El cliente Android controla explicitamente que envia en cada peticion, sin depender del almacen de cookies del sistema.
-3. **Claims propios.** El token transporta el `id` y el `rol` del usuario, de modo que el cliente adapta la interfaz sin una peticion adicional de perfil. La autorizacion real, de todos modos, se decide en el servidor.
+3. **Claims propios.** El token transporta el `user_id`, el `rol` y `is_staff` del usuario (claims firmados), de modo que el cliente adapta la interfaz sin una peticion adicional de perfil. La autorizacion real, de todos modos, se decide en el servidor.
 4. **Ya integrado.** El cliente Angular y el backend funcionan con este esquema. Introducir un mecanismo distinto para el movil duplicaria la superficie de autenticacion y las pruebas.
 5. **Estandar abierto.** RFC 7519, con implementaciones maduras en ambos extremos.
 
