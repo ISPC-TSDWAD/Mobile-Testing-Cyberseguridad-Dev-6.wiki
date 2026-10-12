@@ -4,6 +4,76 @@ En esta seccion documentamos el seguimiento de nuestras reuniones agiles como eq
 
 ---
 
+## Sprint 2: Integracion con la API, seguridad y automatizacion de pruebas (Evidencia 3)
+
+### Sprint Planning (Sprint 2)
+**Fecha:** 06/10
+**Duracion:** 1 hora 10 min.
+**Participantes:** Gonzalo (Scrum Master), Jonathan, Ale, Daniela, Gerardo, Roni.
+**Objetivo del Sprint:** Conectar la app al backend Django con autenticacion JWT, con CRUD real de Recursos y de Usuarios, guardar el token de forma segura y pasar de la prueba manual a la automatizada (unitaria, de red, de API y de interfaz), con auditoria de accesibilidad.
+
+**Punto de partida.** Ya tenemos las tres devoluciones del Sprint 1: la de Proyecto Integrador II (#12, 22/09), el informe de avance (#14, 28/09) y la de Aplicaciones Moviles (#15, 02/10). Marcaron tres frentes:
+- **Aplicaciones Moviles:** falta el boton de guardar en Registro.
+- **Ciberseguridad:** el rol "docente" no existe, `is_staff` y `rol` no viajan como claims del JWT, y el serializer permitia escalar privilegios.
+- **Testing:** falta el IEEE 829, los casos negativos y el formato valido de test case.
+
+Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento nuevo.
+
+**Resumen de la reunion:**
+- Separamos los entregables del ABP por materia y por capa de testing (unitaria, red, API, UI y accesibilidad).
+- Armamos el backlog y lo repartimos por persona. Los Issues #16 a #32 quedaron formalizados en GitHub, en el Milestone "Sprint 2 - Evidencia 3".
+- Estimamos con Planning Poker sobre la secuencia de Fibonacci.
+- Acordamos el contrato de la base de red (`ApiClient`, `TokenStorage`, `SessionManager`, `ApiErrorMapper`) para que el resto pudiera trabajar en paralelo sin pisarse.
+- Ale tomo las validaciones de formularios y el login real (#23, #24 y #25). Daniela, el token cifrado (#26). Gerardo, el CRUD de Recursos (#22). Roni, la coleccion Postman y la auditoria de accesibilidad (#27 y #28). Gonzalo, la base de red y los tests de interfaz. Jonathan, el backend, el CRUD de Usuarios y la Wiki de Ciberseguridad.
+
+**Decisiones tecnicas del Sprint:**
+- **Retrofit 2 + OkHttp** para el consumo de la API. Un interceptor agrega el token a cada pedido, asi ninguna pantalla lo maneja a mano.
+- **Una sola interfaz `TokenStorage`.** El cifrado (`EncryptedSharedPreferences`) se enchufa cambiando una linea en `TokenStorageProvider`.
+- **Solo HTTPS.** Se elimino la ultima excepcion de texto plano del `network_security_config.xml`.
+- **Backend desplegado en PythonAnywhere** (https://dev6.pythonanywhere.com), apuntando a `main`.
+- **Espresso con Screen Objects y `AccessibilityChecks` activo,** para que cada test de interfaz audite tambien la accesibilidad.
+
+---
+
+### Daily Standups (Sprint 2)
+
+#### Daily 1 — 08/10
+- **Gonzalo:** Actualice Gradle a 8.1 y subi el wrapper, asi todos compilamos con la misma version. Hoy arranco la base de red (`ApiClient` y `TokenStorage`).
+- **Jonathan:** Relei las devoluciones de Ciberseguridad. Hoy empiezo por el backend: campos de privilegio de solo lectura y claims del JWT.
+- **Ale:** Hoy sigo con las validaciones por campo de Acceso, Contacto y Registro.
+- **Daniela:** Hoy investigo `EncryptedSharedPreferences` para el token cifrado.
+- **Gerardo:** Hoy leo los endpoints de Recursos para armar el CRUD.
+- **Roni:** Hoy armo la estructura de la coleccion Postman.
+
+#### Daily 2 — 10/10
+- **Gonzalo:** `ApiClient` con el interceptor de token andando contra MockWebServer. Hoy sigo con `SessionManager` y `ApiErrorMapper`.
+- **Jonathan:** Settings del backend endurecidos para el deploy. Hoy sigo con los claims del JWT y los tests de seguridad.
+- **Ale:** Validaciones de Contacto listas. Hoy sigo con Registro.
+- **Daniela:** Probe `EncryptedSharedPreferences`. Falta enchufarlo cuando este la base de red de Gonzalo.
+- **Gerardo:** CRUD de Recursos: ya tengo el modelo y el listado. Me falta el alta y la edicion.
+- **Roni:** Casos de la coleccion Postman para login y usuarios. Hoy empiezo con el checklist de accesibilidad.
+
+#### Daily 3 — 12/10
+- **Gonzalo:** Base de red mergeada en `develop` (PR #36). Pantalla de Registro con boton Registrar y validaciones por campo en Acceso, Contacto y Registro (#23 y #24, cerrados). Tres flujos Espresso pasando en dispositivo real (PR #38).
+- **Jonathan:** Login real con JWT y CRUD de Usuarios en la app (PR #37, 17 tests nuevos). En el backend, campos de privilegio de solo lectura, claims en el JWT y `set-role` solo para admin (PR #64, #65 y #66). Cerre #17, #18, #19, #32 y #39.
+- **Daniela:** El cifrado del token (#26) sigue en curso. Lo enchufo en `TokenStorageProvider` ahora que la base de red esta en `develop`.
+- **Gerardo:** Sigo con el CRUD de Recursos (#22): alta y edicion.
+- **Roni:** Coleccion Postman (#27) con login y usuarios. Sigo con la auditoria de accesibilidad (#28).
+- **Novedad:** Ale dejo el curso. Sus tareas (#23, #24 y #25) pasaron a Gonzalo y Jonathan.
+
+---
+
+### Definition of Done (Sprint 2)
+- [ ] La app compila, genera el APK y se conecta al backend desplegado por HTTPS.
+- [ ] Login real con JWT y CRUD de Recursos y de Usuarios funcionando contra la API.
+- [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman).
+- [ ] Cada integrante es autor de al menos un test automatizado y de un hallazgo de accesibilidad.
+- [ ] Todos los integrantes tienen commits propios en `main`.
+- [ ] Wiki actualizada: Scrum, Testing y Ciberseguridad.
+- [ ] Release publicada con el APK y video grupal enlazado.
+
+---
+
 ## Sprint 1: Fundamentos y Navegacion (Evidencia 2)
 
 ### Sprint Planning (Sprint 1)
