@@ -103,3 +103,89 @@ Las contrasenas **se hashean, no se cifran**: no existe operacion inversa. Djang
 - [ ] PDF del documento cargado en el repositorio y enlazado desde esta pagina.
 
 > **Implementacion diferida al Sprint 2:** desarrollo efectivo de la autenticacion y la autorizacion por perfiles, casos de prueba basados en politicas de seguridad (uno por integrante), boton de arrepentimiento, aceptacion de terminos y condiciones y cumplimiento de la normativa de proteccion de datos personales.
+
+---
+
+## 5. Sprint 2 — Correcciones en el backend
+
+Backend: `ISPC-TSDWAD/ModPWeb--Dev6` (carpeta `Backend/`), rama `feature/jonathan-guillen`. Servidor de pruebas: `https://dev6.pythonanywhere.com`.
+El detalle completo con las pruebas esta en el repositorio de la app: [`docs/seguridad/CORRECCIONES_BACKEND.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/feature/jonathan-guillen/docs/seguridad/CORRECCIONES_BACKEND.md).
+Todos los usuarios de las pruebas son de demostracion; no hay claves ni tokens reales.
+
+### 5.1 Deploy con configuracion segura (Issue #32)
+
+| Medida | Como quedo | Como verificarlo |
+|---|---|---|
+| `DEBUG = False` | Por defecto es `False`; solo se activa con la variable `DEBUG=True` | Un error 404 responde una pagina simple, sin el detalle de Django |
+| `SECRET_KEY` fuera del codigo | Se lee de una variable de entorno (archivo `.env` en el servidor). Si falta, el servidor no arranca | `grep SECRET_KEY Backend/core/settings.py` no muestra ninguna clave escrita |
+| `.env` en el `.gitignore` | Agregado (tambien `Backend/logs/`) | `git check-ignore .env` |
+| `ALLOWED_HOSTS` y CORS | Solo el dominio de PythonAnywhere; CORS cerrado con lista de origenes | Un origen ajeno no recibe `Access-Control-Allow-Origin` |
+| HTTPS obligatorio | `http://` redirige a `https://` y las cookies van marcadas como seguras | `curl -I http://dev6.pythonanywhere.com` devuelve 302 |
+| Cuenta de prueba | El superusuario que figuraba en el README ya no existe; hay uno nuevo con clave propia y se saco la clave del README | El login con la cuenta vieja devuelve 401 |
+
+Nota: en el plan gratuito de PythonAnywhere la base es SQLite (MySQL es de pago), por eso se agrego la opcion `DB_ENGINE=sqlite`.
+
+### 5.2 Campos de privilegio de solo lectura (Issue #18)
+
+Problema: `is_staff`, `rol` e `is_active` eran escribibles. Un usuario comun podia editar su propio perfil con un `PATCH` y ascenderse a admin (*mass assignment*).
+
+Correccion en `users/serializers.py`:
+
+```python
+read_only_fields = ['is_staff', 'is_active', 'rol']
+```
+
+Prueba ANTES (usuario `asesor_poc`, rol `asesor`, con su propio token):
+
+```
+PATCH /api/users/1/
+{"is_staff": true, "rol": "admin", "is_active": false, "first_name": "Mario"}
+
+-> 200  {"id": 1, "username": "asesor_poc", ..., "is_staff": true, "is_active": false, "rol": "admin"}
+```
+
+Prueba DESPUES (mismo pedido, mismo usuario):
+
+```
+-> 200  {"id": 1, "username": "asesor_poc", "first_name": "Mario", ..., "is_staff": false, "is_active": true, "rol": "asesor"}
+```
+
+`first_name` se actualiza; los campos protegidos no cambian.
+
+Como ahora nadie puede cambiar el rol desde el perfil, se agrego `POST /api/users/{id}/set-role/`, que solo puede usar un admin (`rol` valido: `admin`, `asesor` o `maquetador`). Un asesor que lo intenta recibe `403`.
+
+### 5.3 Claims reales en el JWT (Issue #19)
+
+Antes `is_staff` y `rol` iban solo en el cuerpo de la respuesta del login; dentro del token solo estaba el `user_id`. Ahora se agregan en `get_token`:
+
+```python
+@classmethod
+def get_token(cls, user):
+    token = super().get_token(user)
+    token['is_staff'] = user.is_staff
+    token['rol'] = rol_efectivo(user)
+    return token
+```
+
+Payload del `access` (se puede pegar en jwt.io para verlo):
+
+```
+ANTES:   {"token_type": "access", "user_id": 1}
+DESPUES: {"token_type": "access", "user_id": 1, "is_staff": false, "rol": "asesor"}
+```
+
+Los claims van firmados: si alguien cambia el `rol` a mano, la firma no coincide y el servidor responde `401`. Aun asi, el rol del token es solo informativo para la app (mostrar u ocultar botones); los permisos los decide siempre el servidor.
+
+### 5.4 Registros de seguridad
+
+Archivo `Backend/logs/security.log` (rotacion a 1 MB). Registra logins fallidos, accesos denegados (401/403) y cambios de rol, con fecha, usuario, IP, accion y resultado. Nunca guarda contrasenas ni tokens.
+
+```
+2026-10-12 12:52:31-0300 | WARNING | user=ase_demo | ip=127.0.0.1 | action=LOGIN_FAILED | resource=/api/token/ | result=fallido (401)
+2026-10-12 12:52:32-0300 | WARNING | user=ase_demo | ip=127.0.0.1 | action=ACCESS_DENIED | resource=GET /api/users/ | result=denegado: permisos insuficientes
+2026-10-12 12:52:33-0300 | WARNING | user=adm_demo | ip=127.0.0.1 | action=ROLE_CHANGE | resource=usuario:ase_demo | result=exitoso: asesor -> maquetador
+```
+
+### 5.5 Pruebas automaticas
+
+`python manage.py test users pedagogia` → 26 tests, todos OK (20 son de seguridad: escalada de privilegios, claims del JWT y logs).
