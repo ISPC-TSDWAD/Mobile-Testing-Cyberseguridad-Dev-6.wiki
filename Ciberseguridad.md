@@ -154,6 +154,10 @@ Prueba DESPUES (mismo pedido, mismo usuario):
 
 Como ahora nadie puede cambiar el rol desde el perfil, se agrego `POST /api/users/{id}/set-role/`, que solo puede usar un admin (`rol` valido: `admin`, `asesor` o `maquetador`). Un asesor que lo intenta recibe `403`.
 
+**Evidencia en el servidor publicado (12/10/2026):** un asesor (`asesor_prueba`) intenta ascenderse a admin con `POST /api/users/{id}/set-role/` usando su propio token. El servidor responde `403 Forbidden` y el rol no cambia.
+
+![403 al intentar cambiar el rol siendo asesor](img/403-asesor-set-role.png)
+
 ### 5.3 Claims reales en el JWT (Issue #19)
 
 Antes `is_staff` y `rol` iban solo en el cuerpo de la respuesta del login; dentro del token solo estaba el `user_id`. Ahora se agregan en `get_token`:
@@ -173,6 +177,10 @@ Payload del `access` (se puede pegar en jwt.io para verlo):
 ANTES:   {"token_type": "access", "user_id": 1}
 DESPUES: {"token_type": "access", "user_id": 1, "is_staff": false, "rol": "asesor"}
 ```
+
+**Evidencia en el servidor publicado (12/10/2026):** `access` real de un usuario admin de prueba, decodificado en jwt.io. El payload trae `is_staff: true` y `rol: "admin"` como claims del token. (jwt.io marca la firma como invalida porque no tiene la clave secreta del servidor; lo que se muestra es el contenido del payload.)
+
+![Payload del access decodificado en jwt.io](img/jwt-payload-admin.png)
 
 Los claims van firmados: si alguien cambia el `rol` a mano, la firma no coincide y el servidor responde `401`. Aun asi, el rol del token es solo informativo para la app (mostrar u ocultar botones); los permisos los decide siempre el servidor.
 
