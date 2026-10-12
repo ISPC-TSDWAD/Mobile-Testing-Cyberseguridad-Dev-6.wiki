@@ -22,6 +22,7 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 - **Arquitectura de la aplicacion:** [Arquitectura](Arquitectura) — mapa de navegacion, traspaso de datos y mapeo contra la API.
 - **Plan de Pruebas y casos:** [Testing](Testing)
 - **Politicas de seguridad y JWT:** [Ciberseguridad](Ciberseguridad)
+- **Endpoints de la API:** [Endpoints-API](Endpoints-API) — rutas, roles, cuerpos y errores del backend, con respuestas reales.
 - **Documentacion formal del proyecto:** [EduTools_Documentacion_formal_Mobile_Ev2.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/EduTools_Documentacion_formal_Mobile_Ev2.md) — alcance, requisitos, historias, ANEXO I de trazabilidad con el cliente web y ANEXO II de capturas.
 - **Modelo Relacional (Sprint 0):** [modelo_relacional.md](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6/blob/main/docs/modelo_relacional.md)
 - **DER - Notacion Chen (Sprint 0):** [der_chen.md](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6/blob/main/docs/der_chen.md)

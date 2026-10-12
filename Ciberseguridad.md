@@ -188,4 +188,4 @@ Archivo `Backend/logs/security.log` (rotacion a 1 MB). Registra logins fallidos,
 
 ### 5.5 Pruebas automaticas
 
-`python manage.py test users pedagogia` → 26 tests, todos OK (20 son de seguridad: escalada de privilegios, claims del JWT y logs).
+`python manage.py test users pedagogia` → 27 tests, todos OK (21 son de seguridad: escalada de privilegios, claims del JWT y logs).
