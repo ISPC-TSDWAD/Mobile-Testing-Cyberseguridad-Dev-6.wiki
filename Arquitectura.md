@@ -110,7 +110,7 @@ El modelo de datos del cliente movil espeja el del backend desarrollado en el Sp
 
 **Estado actual (Sprint 1):** la app no hace llamadas de red. Los datos salen de `DatosDemo`, que espeja los modelos del backend. **Sprint 2:** se sustituye ese origen por la API real sin tocar Activities ni adapters.
 
-**Servidor de pruebas:** `https://dev6.pythonanywhere.com` (HTTPS obligatorio; la app lo exige con `network_security_config.xml`, con la unica excepcion de `10.0.2.2` y `localhost` para desarrollo en el emulador).
+**Servidor de pruebas:** `https://dev6.pythonanywhere.com` (HTTPS obligatorio; la app lo exige con `network_security_config.xml`, sin ninguna excepcion).
 
 ### Flujo de una sesion
 
