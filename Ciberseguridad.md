@@ -109,7 +109,7 @@ Las contrasenas **se hashean, no se cifran**: no existe operacion inversa. Djang
 ## 5. Sprint 2 — Correcciones en el backend
 
 Backend: `ISPC-TSDWAD/ModPWeb--Dev6` (carpeta `Backend/`), rama `feature/jonathan-guillen`. Servidor de pruebas: `https://dev6.pythonanywhere.com`.
-El detalle completo con las pruebas esta en el repositorio de la app: [`docs/seguridad/CORRECCIONES_BACKEND.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/feature/jonathan-guillen/docs/seguridad/CORRECCIONES_BACKEND.md).
+El detalle completo con las pruebas esta en el repositorio de la app: [`docs/seguridad/CORRECCIONES_BACKEND.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/seguridad/CORRECCIONES_BACKEND.md).
 Todos los usuarios de las pruebas son de demostracion; no hay claves ni tokens reales.
 
 ### 5.1 Deploy con configuracion segura (Issue #32)

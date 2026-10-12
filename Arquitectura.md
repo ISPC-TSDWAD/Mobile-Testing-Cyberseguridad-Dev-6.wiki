@@ -148,7 +148,7 @@ Cualquier pantalla ── GET/POST/PUT/DELETE ... ──▶ API
 | GET | `/api/pedagogia/asignaturas/` | Si | Autenticado | — | Lista de asignaturas |
 | GET/POST/PATCH/DELETE | `/api/pedagogia/recursos/` | Si | Segun rol | Datos del recurso | Recurso(s) |
 
-El detalle completo de cada endpoint (entrada, salida, errores y ejemplos con `curl`) esta en [`docs/api/ENDPOINTS.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/feature/jonathan-guillen/docs/api/ENDPOINTS.md) del repositorio de la aplicacion.
+El detalle completo de cada endpoint (entrada, salida, errores y ejemplos con `curl`) esta en [`docs/api/ENDPOINTS.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/api/ENDPOINTS.md) del repositorio de la aplicacion.
 
 ---
 
