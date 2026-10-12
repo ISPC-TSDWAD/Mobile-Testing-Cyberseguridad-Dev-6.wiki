@@ -6,6 +6,25 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 
 ---
 
+## Accesos rapidos para la defensa
+
+| Que | Donde |
+|------|-------|
+| Retrospectiva Sprint 2 (IdeaBoardz) | [Abrir el tablero](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322) |
+| Backend desplegado (HTTPS) | [dev6.pythonanywhere.com](https://dev6.pythonanywhere.com) · el login es `POST /api/token/` |
+| Decodificar el JWT (claims `rol` e `is_staff`) | [jwt.io](https://jwt.io) |
+| Rutas, roles y errores de la API | [Endpoints-API](Endpoints-API) · [ENDPOINTS.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/api/ENDPOINTS.md) |
+| Evidencia de seguridad (403, claims, HTTPS) | [Ciberseguridad](Ciberseguridad) |
+| Ceremonias Scrum del Sprint 2 | [Scrum](Scrum) |
+| Plan de pruebas y resultados | [Testing](Testing) · [Pruebas manuales](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) · [Pruebas unitarias](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_UNITARIAS.md) · [Espresso](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/EVIDENCIA_ESPRESSO.md) |
+| Informe de accesibilidad | [INFORME_ACCESIBILIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/accesibilidad/INFORME_ACCESIBILIDAD.md) |
+| Guion del video de seguridad | [GUION_VIDEO_SEGURIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/seguridad/GUION_VIDEO_SEGURIDAD.md) |
+| Backend: despliegue y configuracion | [BACKEND.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/backend/BACKEND.md) |
+| Issues y Milestone "Sprint 2 - Evidencia 3" | [Issues](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues) · [Milestones](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/milestones) · [Pull Requests](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/pulls?q=is%3Apr) |
+| Repositorios | [App movil](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6) · [Backend](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6) |
+
+---
+
 ## Tabla de Contenidos
 
 ### 1. Gestion Agil del Proyecto
