@@ -30,8 +30,8 @@ Cada politica indica la vulnerabilidad o el ataque que previene, la frecuencia d
 | **PSM-04** | **Control de sesiones.** Vida corta del token de acceso, renovacion por *refresh token* y cierre de sesion que invalida las credenciales locales y del servidor. | Reutilizacion de un token robado; sesiones que nunca expiran. | Access token de vida corta y refresh token rotatorio con lista de revocacion en el servidor. El cierre de sesion limpia el almacenamiento cifrado y limpia la pila de Activities con `FLAG_ACTIVITY_CLEAR_TASK`. | Auditoria mensual | Jonathan Guillen |
 | **PSM-05** | **Gestion de permisos por rol.** La interfaz habilita unicamente las acciones que corresponden al rol del usuario: `admin`, `asesor` o `maquetador`. | Escalada horizontal y vertical de privilegios; acceso a objetos de otro usuario (OWASP A01, *Broken Object Level Authorization*). | Autorizacion efectiva en el servidor mediante el permiso `IsAdminOrOwner` y restriccion del `queryset`. El cliente oculta los controles, pero nunca es la unica barrera. | Auditoria por Sprint | Jonathan Guillen |
 | **PSM-06** | **Principio de minimo permiso en el manifiesto.** La aplicacion declara solo los permisos que necesita. | Superficie de ataque ampliada; rechazo en la revision de la tienda. | Unicamente `INTERNET`. Ninguna Activity interna se declara `exported`, salvo el lanzador. | Revision por release | Jonathan Guillen |
-| **PSM-07** | **Renderizado seguro de contenido remoto.** El HTML que devuelve el campo `contenido` de la API se muestra sin ejecutar scripts. | Inyeccion de scripts (XSS) desde contenido cargado por otro usuario. | `WebView` con `setJavaScriptEnabled(false)` y sin acceso a archivos locales. | Revision por Sprint | Gonzalo Velasco |
-| **PSM-08** | **Limitacion de peticiones.** El servidor limita la cantidad de intentos de autenticacion por origen. | Fuerza bruta distribuida sobre el endpoint de login; agotamiento de recursos. | `ScopedRateThrottle` de DRF sobre los endpoints de token. | Auditoria mensual | Gerardo Romero |
+| **PSM-07** | **Contenido remoto sin scripts.** El campo `contenido` de un recurso no puede traer scripts, y el dia que la app lo muestre sera sin ejecutarlos. | Inyeccion de scripts (XSS) desde contenido cargado por otro usuario. | El servidor rechaza con `400` el contenido con `<script>`, `<iframe>`, `javascript:` o atributos de evento. Del lado de la app, cuando se agregue la vista previa, `WebView` con `setJavaScriptEnabled(false)`. | Revision por Sprint | Jonathan Guillen |
+| **PSM-08** | **Limitacion de peticiones.** El servidor limita la cantidad de intentos de autenticacion por origen. | Fuerza bruta distribuida sobre el endpoint de login; agotamiento de recursos. | `ScopedRateThrottle` de DRF sobre `api/token/`: 10 intentos por minuto y origen, configurable con la variable `THROTTLE_LOGIN`. Pasado el limite responde `429` y la app muestra "Demasiados intentos". | Auditoria por Sprint | Jonathan Guillen |
 | **PSM-09** | **No exposicion de secretos en el repositorio.** Claves de firma, archivos `.env` y keystores quedan fuera del control de versiones. | Filtracion de credenciales de produccion a traves del historial de Git. | Reglas en `.gitignore` para `*.jks`, `*.keystore`, `keystore.properties` y `.env`. Verificacion del historial antes de cada release. | Verificacion por commit | Gonzalo Velasco |
 | **PSM-10** | **Validacion de entrada en cliente y servidor.** Todo campo de formulario se valida en ambos extremos. | Inyeccion de datos malformados; corrupcion de la integridad de la base. | Validacion de tipo y longitud en los `TextInputLayout` y validacion autoritativa en los *serializers* de DRF. | Revision por Sprint | Roni Duncan Gonzales Martinez |
 | **PSM-11** | **Ofuscacion del release.** El APK de produccion se compila con reduccion y ofuscacion de codigo. | Ingenieria inversa del cliente para descubrir endpoints y logica de negocio. | `minifyEnabled true` en el *build type* `release`, con reglas de `keep` para los modelos serializados. | Por release | Ale Corva |
@@ -244,8 +244,8 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 | PSM-04 | Control de sesiones | Parcial: sesion que vence y se borra al salir. Falta renovar con *refresh* y revocarlo en el servidor | `SessionManager`, `JwtUtil.estaVencido` |
 | PSM-05 | Permisos por rol | Hecha | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
 | PSM-06 | Minimo permiso en el manifiesto | Hecha | Solo `INTERNET`; solo el lanzador esta `exported` |
-| PSM-07 | Contenido remoto sin scripts | No aplica todavia: la app no tiene `WebView` | — |
-| PSM-08 | Limitacion de peticiones | Pendiente (no esta configurada en el servidor) | — |
+| PSM-07 | Contenido remoto sin scripts | Parcial: el servidor ya rechaza el contenido peligroso. La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
+| PSM-08 | Limitacion de peticiones | Hecha | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
 | PSM-09 | Secretos fuera del repositorio | Hecha | `.gitignore` (`*.keystore`, `keystore.properties`, `.env`) |
 | PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
 | PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
@@ -281,3 +281,28 @@ Tambien se corrigio el rol "docente": no existe en el modelo, solo `admin`, `ase
 ### 6.6 Responsables
 
 Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint; PSM-13 y PSM-14 tambien quedan a su cargo. PSM-11 queda pendiente: no esta implementada. La redistribucion de tareas esta en la pagina de Scrum.
+
+---
+
+## 7. Revision de seguridad del modulo de Pedagogia
+
+Despues de cerrar las correcciones de `users` (#18 y #19) revisamos `pedagogia/` buscando
+los mismos patrones. Aparecieron tres problemas del mismo tipo. El detalle con el antes y
+el despues esta en el repositorio del backend:
+[`docs/SEGURIDAD_PEDAGOGIA_SPRINT2.md`](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6/blob/develop/docs/SEGURIDAD_PEDAGOGIA_SPRINT2.md).
+
+| # | Problema | Riesgo | Correccion |
+|:---:|:---|:---|:---|
+| 1 | `es_plantilla_base` y `copia_de` eran escribibles en `RecursoSerializer` | Un asesor podia ascender su copia personal a plantilla institucional con un `PATCH`. Es el mismo *mass assignment* de #18 | Campos de solo lectura, mas `POST recursos/{id}/set-plantilla/` solo para admin y maquetador |
+| 2 | Las categorias y asignaturas se podian crear y borrar con solo estar autenticado | Cualquier asesor podia borrar una categoria de toda la institucion | Permiso `LecturaTodosEscrituraEquipo`: leen todos, escriben admin y maquetador |
+| 3 | Borrar una categoria en uso devolvia `500` | El cliente no se enteraba del motivo y quedaba un error sin explicar | Se atrapa `ProtectedError` y se responde `409` con el motivo |
+| 4 | El HTML del campo `contenido` entraba sin validar | XSS almacenado: un recurso con `<script>` se ejecuta en el navegador de quien lo abra (PSM-07) | `validate_contenido` rechaza scripts, iframes, `javascript:` y atributos de evento |
+
+Ademas se activo el limite de intentos de login (PSM-08).
+
+Pruebas: `python manage.py test users pedagogia` -> **42 tests OK** (eran 27). Los 15 nuevos
+estan en `pedagogia/tests_seguridad.py`.
+
+**Limites que quedan asentados:** la validacion del contenido es una lista de rechazo, no
+un sanitizador con lista blanca (queda `bleach` para el Sprint 3), y el contador del limite
+de login vive en la cache del proceso, asi que con varios workers el limite seria por worker.
