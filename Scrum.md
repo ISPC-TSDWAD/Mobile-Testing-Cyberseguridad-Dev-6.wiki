@@ -61,6 +61,10 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 - **Roni:** Coleccion Postman (#27) con login y usuarios. Sigo con la auditoria de accesibilidad (#28).
 - **Novedad:** Ale dejo el curso. Sus tareas (#23, #24 y #25) pasaron a Gonzalo y Jonathan.
 
+#### Daily 4 — 13/10
+- **Jonathan:** Tome el token cifrado (#26) y las politicas de la Wiki de Ciberseguridad (#30). Ya estan la regla de contrasena robusta con sus tests, el token en `EncryptedSharedPreferences` y la sesion que se restaura al abrir la app. Los unitarios pasan: 78 tests. Hoy sigo con la Wiki y la prueba en celular.
+- **Novedad:** Daniela dejo el proyecto. Sus Issues #26 y #30 pasaron a Jonathan; quedo un comentario en cada uno para no perder el hilo.
+
 ---
 
 ### Definition of Done (Sprint 2)

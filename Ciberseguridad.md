@@ -24,11 +24,11 @@ Cada politica indica la vulnerabilidad o el ataque que previene, la frecuencia d
 
 | ID | Politica | Vulnerabilidad / ataque que previene | Implementacion | Frecuencia | Responsable |
 |:---:|:---|:---|:---|:---|:---|
-| **PSM-01** | **Contrasenas robustas.** Minimo 8 caracteres, con mayusculas, minusculas, digitos y al menos un caracter especial. | Ataques de fuerza bruta y de diccionario. | Validadores de contrasena de Django en el servidor, mas validacion en el cliente antes del envio para no gastar peticiones. | Revision por Sprint | Jonathan Guillen |
+| **PSM-01** | **Contrasenas robustas.** Mas de 8 caracteres, con al menos una letra, un numero y un caracter especial. | Ataques de fuerza bruta y de diccionario. | `Validador.mensajePassword` en el cliente (el Registro dice que le falta a la contrasena antes de enviar) y validadores de contrasena de Django en el servidor. | Revision por Sprint | Jonathan Guillen |
 | **PSM-02** | **Almacenamiento cifrado de credenciales.** Los tokens JWT nunca se guardan en `SharedPreferences` en texto plano ni en la base de datos local. | Robo de tokens en un dispositivo comprometido o con acceso root; extraccion del backup de la aplicacion. | `EncryptedSharedPreferences` de AndroidX Security con clave maestra en el Keystore del sistema, y `android:allowBackup="false"` en el manifiesto. | Revision por Sprint | Gonzalo Velasco |
 | **PSM-03** | **Cifrado en transito.** Toda comunicacion con la API viaja sobre HTTPS con TLS 1.2 o superior. | Intercepcion de credenciales y tokens en redes publicas (*man in the middle*); degradacion a HTTP. | `network_security_config.xml` con `cleartextTrafficPermitted="false"` en la configuracion base. Sin excepciones: se elimino la del host de desarrollo `10.0.2.2`. | Revision por release | Jonathan Guillen |
-| **PSM-04** | **Control de sesiones.** Vida corta del token de acceso, renovacion por *refresh token* y cierre de sesion que invalida las credenciales locales y del servidor. | Reutilizacion de un token robado; sesiones que nunca expiran. | Access token de vida corta y refresh token rotatorio con lista de revocacion en el servidor. El cierre de sesion limpia el almacenamiento cifrado y limpia la pila de Activities con `FLAG_ACTIVITY_CLEAR_TASK`. | Auditoria mensual | Ale Corva |
-| **PSM-05** | **Gestion de permisos por rol.** La interfaz habilita unicamente las acciones que corresponden al rol del usuario: `admin`, `asesor` o `maquetador`. | Escalada horizontal y vertical de privilegios; acceso a objetos de otro usuario (OWASP A01, *Broken Object Level Authorization*). | Autorizacion efectiva en el servidor mediante el permiso `IsAdminOrOwner` y restriccion del `queryset`. El cliente oculta los controles, pero nunca es la unica barrera. | Auditoria por Sprint | Daniela Salvo |
+| **PSM-04** | **Control de sesiones.** Vida corta del token de acceso, renovacion por *refresh token* y cierre de sesion que invalida las credenciales locales y del servidor. | Reutilizacion de un token robado; sesiones que nunca expiran. | Access token de vida corta y refresh token rotatorio con lista de revocacion en el servidor. El cierre de sesion limpia el almacenamiento cifrado y limpia la pila de Activities con `FLAG_ACTIVITY_CLEAR_TASK`. | Auditoria mensual | Jonathan Guillen |
+| **PSM-05** | **Gestion de permisos por rol.** La interfaz habilita unicamente las acciones que corresponden al rol del usuario: `admin`, `asesor` o `maquetador`. | Escalada horizontal y vertical de privilegios; acceso a objetos de otro usuario (OWASP A01, *Broken Object Level Authorization*). | Autorizacion efectiva en el servidor mediante el permiso `IsAdminOrOwner` y restriccion del `queryset`. El cliente oculta los controles, pero nunca es la unica barrera. | Auditoria por Sprint | Jonathan Guillen |
 | **PSM-06** | **Principio de minimo permiso en el manifiesto.** La aplicacion declara solo los permisos que necesita. | Superficie de ataque ampliada; rechazo en la revision de la tienda. | Unicamente `INTERNET`. Ninguna Activity interna se declara `exported`, salvo el lanzador. | Revision por release | Jonathan Guillen |
 | **PSM-07** | **Renderizado seguro de contenido remoto.** El HTML que devuelve el campo `contenido` de la API se muestra sin ejecutar scripts. | Inyeccion de scripts (XSS) desde contenido cargado por otro usuario. | `WebView` con `setJavaScriptEnabled(false)` y sin acceso a archivos locales. | Revision por Sprint | Gonzalo Velasco |
 | **PSM-08** | **Limitacion de peticiones.** El servidor limita la cantidad de intentos de autenticacion por origen. | Fuerza bruta distribuida sobre el endpoint de login; agotamiento de recursos. | `ScopedRateThrottle` de DRF sobre los endpoints de token. | Auditoria mensual | Gerardo Romero |
@@ -197,3 +197,69 @@ Archivo `Backend/logs/security.log` (rotacion a 1 MB). Registra logins fallidos,
 ### 5.5 Pruebas automaticas
 
 `python manage.py test users pedagogia` → 27 tests, todos OK (21 son de seguridad: escalada de privilegios, claims del JWT y logs).
+
+---
+
+## 6. Sprint 2 — Cliente movil: contrasena robusta, token cifrado y sesion
+
+Issues #26 (almacenamiento seguro del token) y #30 (politicas de seguridad con responsable y frecuencia). Los dos quedaron a cargo de Jonathan Guillen tras la salida de Daniela Salvo del proyecto (13/10); el trabajo esta en la rama `feature/jonathan-guillen`.
+
+### 6.1 Contrasena robusta (PSM-01)
+
+La regla vive en `Validador.mensajePassword` (`util/Validador.java`). Devuelve el mensaje de lo que falta, o `null` si la contrasena cumple:
+
+| Requisito | Mensaje que ve el usuario en el Registro |
+|:---|:---|
+| Mas de 8 caracteres | "La contraseña tiene que tener más de 8 caracteres." |
+| Al menos una letra | "Agregá al menos una letra." |
+| Al menos un numero | "Agregá al menos un número." |
+| Al menos un caracter especial (un espacio no cuenta) | "Agregá al menos un carácter especial (por ejemplo ! # $ %)." |
+
+`RegistroActivity.validar()` lo muestra como error del campo, asi no se envia al servidor una contrasena debil. El servidor aplica ademas los validadores de Django (similitud con el usuario, largo minimo, contrasena comun y solo numerica). Prueba automatica: `ValidadorPasswordTest` (8 tests).
+
+### 6.2 Token cifrado y sesion que sobrevive al cierre de la app (PSM-02 y PSM-04)
+
+| Decision | Detalle |
+|:---|:---|
+| Donde se guarda | `EncryptedTokenStorage`: `EncryptedSharedPreferences` (archivo `edutools_sesion_segura`), con clave maestra AES-256-GCM en el Keystore de Android (`security-crypto 1.0.0`). Guarda `access`, `refresh` y el nombre de usuario. |
+| Cambio en el codigo | Una sola linea de decision en `TokenStorageProvider.crear()`; el resto de la app sigue usando la interfaz `TokenStorage`, como se acordo en el Planning. |
+| Android 5 (API 21 y 22) | `EncryptedSharedPreferences` necesita API 23. En esas versiones (o si el Keystore falla) se usa `MemoryTokenStorage`: la sesion no se guarda en disco. Se declara con `tools:overrideLibrary` en el manifiesto. |
+| Backup | `android:allowBackup="false"`: el archivo cifrado no sale en las copias de seguridad. |
+| Al abrir la app | `LoginActivity` pregunta `SessionManager.haySesionValida()`: hay token y `JwtUtil.estaVencido` (lee el claim `exp`) da falso. Si es valida, entra directo al Home; si vencio, borra la sesion y muestra el login. |
+| Al cerrar sesion | `SessionManager.cerrarSesion()` borra `access`, `refresh` y el usuario del almacenamiento cifrado, y se limpia la pila de Activities. |
+
+Pruebas automaticas: `SessionManagerTest` (5), `JwtUtilTest` con los casos de `exp` (10 en total) y `AuthRepositoryTest`, que verifica que el login guarda el usuario. El test de interfaz `LoginFlujoTest` cierra cualquier sesion guardada antes de correr.
+
+Limites que quedan a la vista: el cierre de sesion borra los tokens del celular, pero todavia no revoca el *refresh token* en el servidor, y la app no renueva el `access` sola cuando vence (pide iniciar sesion de nuevo).
+
+### 6.3 Estado real de cada politica al cierre del Sprint 2
+
+| ID | Politica | Estado | Donde se ve |
+|:---:|:---|:---|:---|
+| PSM-01 | Contrasenas robustas | Hecha | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
+| PSM-02 | Almacenamiento cifrado | Hecha (memoria en Android 5) | `EncryptedTokenStorage`, `TokenStorageProvider`, `allowBackup="false"` |
+| PSM-03 | Cifrado en transito | Hecha | `network_security_config.xml` sin excepciones, `usesCleartextTraffic="false"` |
+| PSM-04 | Control de sesiones | Parcial: sesion que vence y se borra al salir. Falta renovar con *refresh* y revocarlo en el servidor | `SessionManager`, `JwtUtil.estaVencido` |
+| PSM-05 | Permisos por rol | Hecha | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
+| PSM-06 | Minimo permiso en el manifiesto | Hecha | Solo `INTERNET`; solo el lanzador esta `exported` |
+| PSM-07 | Contenido remoto sin scripts | No aplica todavia: la app no tiene `WebView` | — |
+| PSM-08 | Limitacion de peticiones | Pendiente (no esta configurada en el servidor) | — |
+| PSM-09 | Secretos fuera del repositorio | Hecha | `.gitignore` (`*.keystore`, `keystore.properties`, `.env`) |
+| PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
+| PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
+| PSM-12 | Auditorias periodicas | En curso: esta seccion es el acta del Sprint 2 | Esta pagina |
+
+### 6.4 Casos de prueba de seguridad
+
+| ID | Politica | Caso | Resultado esperado |
+|:---:|:---:|:---|:---|
+| CS-01 | PSM-01 | En Registro, escribir una contrasena sin numero ni caracter especial | El campo muestra el mensaje de lo que falta y no se envia |
+| CS-02 | PSM-02 / PSM-04 | Iniciar sesion, cerrar la app desde recientes y volver a abrirla | Entra directo al Home con el mismo rol |
+| CS-03 | PSM-02 / PSM-04 | Tocar "Cerrar sesion" y volver a abrir la app | Aparece el login: la sesion guardada se borro |
+| CS-04 | PSM-05 | Entrar como asesor y abrir Usuarios | Mensaje de 403 y sin boton "+" |
+
+La logica de CS-01 a CS-03 esta cubierta por las pruebas automaticas de las secciones 6.1 y 6.2; la ejecucion en celular se registra en [`docs/pruebas/PRUEBAS_MANUALES.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) (casos 7 a 9). CS-04 es el caso 3 de ese mismo archivo.
+
+### 6.5 Responsables
+
+Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint. PSM-11 queda pendiente: no esta implementada. La redistribucion de tareas esta en la pagina de Scrum.
