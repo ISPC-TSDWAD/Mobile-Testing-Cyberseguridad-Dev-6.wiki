@@ -17,7 +17,7 @@ Requerimientos del cliente movil **EduTools Mobile**. Los que vienen del relevam
 | **RF9** | La aplicacion debe presentar una guia multimedia con reproductor de video con controles nativos e imagen institucional descripta. | Sprint 1 | Done |
 | **RF10** | La aplicacion debe ofrecer una pantalla de contacto con nombre, correo, asunto y mensaje, abriendo en cada campo el teclado que corresponde a su tipo de dato. | Sprint 1 | Done |
 | **RF11** | La aplicacion debe mostrar la identidad y el proposito del equipo en la pantalla institucional. | Sprint 1 | Done |
-| **RF12** | El acceso debe validarse contra el backend obteniendo un token JWT, en reemplazo del ingreso simulado del Sprint 1. | Sprint 2 | To Do |
+| **RF12** | El acceso debe validarse contra el backend obteniendo un token JWT, en reemplazo del ingreso simulado del Sprint 1. | Sprint 2 | Done |
 | **RF13** | La aplicacion debe crear, editar y eliminar recursos contra la API REST, con persistencia en MySQL. | Sprint 2 | To Do |
 | **RF14** | La aplicacion debe redirigir al acceso cuando el backend responda 401 por token expirado. | Sprint 2 | To Do |
 

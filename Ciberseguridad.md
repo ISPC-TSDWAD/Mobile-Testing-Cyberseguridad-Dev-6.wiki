@@ -1,4 +1,4 @@
-# Ciberseguridad — Sprint 1
+# Ciberseguridad — Sprint 1 y Sprint 2
 
 **Proyecto:** EduTools Mobile · **Equipo:** DEV6 · **Evidencia:** 2
 
@@ -36,6 +36,8 @@ Cada politica indica la vulnerabilidad o el ataque que previene, la frecuencia d
 | **PSM-10** | **Validacion de entrada en cliente y servidor.** Todo campo de formulario se valida en ambos extremos. | Inyeccion de datos malformados; corrupcion de la integridad de la base. | Validacion de tipo y longitud en los `TextInputLayout` y validacion autoritativa en los *serializers* de DRF. | Revision por Sprint | Roni Duncan Gonzales Martinez |
 | **PSM-11** | **Ofuscacion del release.** El APK de produccion se compila con reduccion y ofuscacion de codigo. | Ingenieria inversa del cliente para descubrir endpoints y logica de negocio. | `minifyEnabled true` en el *build type* `release`, con reglas de `keep` para los modelos serializados. | Por release | Ale Corva |
 | **PSM-12** | **Auditorias periodicas.** Revision programada del cumplimiento de las politicas anteriores. | Deriva de configuracion: politicas que se definen y luego se abandonan. | Revision al cierre de cada Sprint, con acta en esta pagina de la Wiki. Uso de Accessibility Scanner y de la inspeccion de red de Android Studio como apoyo. | Al cierre de cada Sprint | Gonzalo Velasco (Scrum Master) |
+| **PSM-13** | **Proteccion de datos personales.** La app guarda solo lo imprescindible (usuario y tokens) y nunca la contrasena. Los datos que guarda van cifrados y fuera de los backups. | Exposicion de datos personales por un dispositivo perdido, un backup o un log. | `EncryptedTokenStorage`, `allowBackup="false"`, contrasenas hasheadas con PBKDF2 en el servidor y logs sin contrasenas ni tokens. | Revision por Sprint | Jonathan Guillen |
+| **PSM-14** | **Registro de eventos de seguridad.** El servidor registra logins fallidos, accesos denegados y cambios de rol. | Ataques que pasan sin dejar rastro; imposibilidad de investigar un incidente. | `Backend/logs/security.log` con rotacion a 1 MB (seccion 5.4). | Auditoria por Sprint | Jonathan Guillen |
 
 ---
 
@@ -248,6 +250,8 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 | PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
 | PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
 | PSM-12 | Auditorias periodicas | En curso: esta seccion es el acta del Sprint 2 | Esta pagina |
+| PSM-13 | Proteccion de datos personales | Parcial: minimizacion y cifrado hechos. Faltan la aceptacion de terminos y condiciones y el boton de arrepentimiento, diferidos desde el Sprint 1 | `EncryptedTokenStorage`, `allowBackup="false"` |
+| PSM-14 | Registro de eventos | Hecha | `security.log`, seccion 5.4 |
 
 ### 6.4 Casos de prueba de seguridad
 
@@ -260,6 +264,20 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 
 La logica de CS-01 a CS-03 esta cubierta por las pruebas automaticas de las secciones 6.1 y 6.2; la ejecucion en celular se registra en [`docs/pruebas/PRUEBAS_MANUALES.md`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) (casos 7 a 9). CS-04 es el caso 3 de ese mismo archivo.
 
-### 6.5 Responsables
+### 6.5 Relacion entre requerimientos y politicas
 
-Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint. PSM-11 queda pendiente: no esta implementada. La redistribucion de tareas esta en la pagina de Scrum.
+| Requerimiento ([Requerimientos](Requerimientos)) | Politica | Como se cumple |
+|:---|:---:|:---|
+| **RF1** Acceso con usuario y contrasena, con la clave oculta | PSM-01 | El Registro exige una contrasena robusta; el Login oculta los caracteres |
+| **RF12** Acceso validado contra el backend con JWT | PSM-04, PSM-05 | `AuthRepository` hace el login real; `JwtUtil` lee `rol` y `exp` del token |
+| **RF13** CRUD de recursos contra la API | PSM-05, PSM-10 | En curso (Issue #22). El servidor decide los permisos; el cliente valida los campos |
+| **RF14** Volver al acceso cuando el token vence | PSM-04 | Al abrir la app se descarta una sesion vencida; la renovacion con *refresh* queda pendiente |
+| **RNF6** Solo HTTPS | PSM-03 | `network_security_config.xml` sin excepciones |
+| **RNF7** No persistir la contrasena en el dispositivo | PSM-13 | Solo se guardan `access`, `refresh` y el usuario, cifrados |
+| **RNF8** JWT con expiracion mas refresh token | PSM-04 | SimpleJWT en el servidor; el cliente guarda los dos tokens |
+
+Tambien se corrigio el rol "docente": no existe en el modelo, solo `admin`, `asesor` y `maquetador`. El servidor lo rechaza con `400` (ver Endpoints-API) y la app no le da una etiqueta propia.
+
+### 6.6 Responsables
+
+Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint; PSM-13 y PSM-14 tambien quedan a su cargo. PSM-11 queda pendiente: no esta implementada. La redistribucion de tareas esta en la pagina de Scrum.
