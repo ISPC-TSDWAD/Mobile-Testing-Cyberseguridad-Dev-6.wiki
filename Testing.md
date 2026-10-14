@@ -143,3 +143,22 @@ En el Sprint 1 no se registran defectos porque la planilla se entrega en estado 
 | Capturas de las Activities | [ANEXO II de la documentacion formal](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/EduTools_Documentacion_formal_Mobile_Ev2.md#anexo-ii--capturas-de-las-activities) |
 | Planilla de casos de prueba en formato hoja de calculo | [docs/Test_Cases_Sprint1.csv](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/Test_Cases_Sprint1.csv) |
 | Tablero Kanban con los casos y defectos | *(pegar enlace al Project del repositorio)* |
+
+---
+
+## 5. Sprint 2: ejecucion de las pruebas
+
+Estado al 13/10/2026. El detalle de cada capa esta en el repositorio de la app, dentro de `docs/pruebas/`.
+
+| Capa | Herramienta | Resultado | Detalle |
+|:---|:---|:---|:---|
+| Unitarias | JUnit 4 | **78 tests, 0 fallas** (`testDebugUnitTest`) | [PRUEBAS_UNITARIAS.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_UNITARIAS.md) |
+| Red | MockWebServer | Incluida en las 78: `AuthRepository` (5), `UsuarioApi` (5), `AuthInterceptor` (3), `ApiErrorMapper` (11) | Mismo archivo |
+| Interfaz | Espresso con `AccessibilityChecks` | 4 tests en 3 flujos (acceso, contacto y registro), 0 errores de accesibilidad. Ejecuto Gonzalo Velasco el 12/10 en un Motorola moto g85 | [EVIDENCIA_ESPRESSO.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/EVIDENCIA_ESPRESSO.md) |
+| Manuales en celular | Samsung SM-A546E contra `https://dev6.pythonanywhere.com` | 9 casos, todos OK: login admin y asesor, 401, datos moviles, cierre de sesion, contrasena debil, sesion cifrada que sobrevive al cierre de la app y borrado al cerrar sesion | [PRUEBAS_MANUALES.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) |
+| Accesibilidad | Accessibility Scanner | Hallazgos corregidos y re-escaneo sin sugerencias (Issue #39) | [INFORME_ACCESIBILIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/accesibilidad/INFORME_ACCESIBILIDAD.md) |
+| Seguridad del backend | Django `manage.py test` | 27 tests, todos OK (21 de seguridad) | Wiki de Ciberseguridad, seccion 5 |
+| API | Postman con Newman | Pendiente (Issue #27) | |
+
+Los casos de seguridad basados en politicas (CS-01 a CS-04) estan en la seccion 6.4 de la Wiki de Ciberseguridad.
+
