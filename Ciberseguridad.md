@@ -333,6 +333,10 @@ Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corr
 
 **Desplegado:** rama `main`, hash `9d12b471cf69665ae335c7998a713be84e997db8`, actualizado con `git pull --ff-only` (sin cambios locales descartados; solo `Backend/staticfiles/` sin versionar) y *Reload* el 14/10/2026 a las 21:45 (hora de Argentina). `manage.py check` sin problemas y sin migraciones pendientes.
 
+**Captura del servidor desplegado** (consola de PythonAnywhere; la hora del servidor es UTC, 00:59 del 15/10 equivale a las 21:59 del 14/10 en Argentina): rama `main`, hash `9d12b47`, sin diferencias con `origin/main`, solo `Backend/staticfiles/` sin versionar, y `security.log` con los eventos registrados y 0 coincidencias de claves o tokens.
+
+![Rama, hash y logs en el servidor desplegado](img/despliegue-servidor-2026-10-14.png)
+
 **Comprobado en el servidor desplegado (14/10/2026):**
 
 | Comprobacion | Resultado |
