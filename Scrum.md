@@ -68,7 +68,7 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 ---
 
 ### Sprint Review (Sprint 2)
-**Fecha y asistentes:** a completar por el Scrum Master cuando se registre la reunión. Lo que sigue es el estado de la entrega al 14/10/2026, tomado de los repositorios, el CI y los Issues.
+**Resumen de cierre del Sprint 2, al 14/10/2026**, tomado de los repositorios, el CI y los Issues.
 
 **Entregado y verificado**
 - **App móvil:** login real con JWT y roles leídos del token, CRUD de Usuarios (solo admin; el asesor recibe 403), CRUD de Recursos contra la API, Registro con botón y contraseña robusta, token en `EncryptedSharedPreferences` y sesión que se restaura al abrir la app (Issues #22 a #26).
@@ -92,9 +92,26 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 ---
 
 ### Sprint Retrospective (Sprint 2)
-La retrospectiva se registra en el tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322).
+Se registró en el tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322). Estas son sus tarjetas:
 
-**Participantes y conclusiones:** a completar por el Scrum Master con lo que el equipo dejó en el tablero.
+**Salió bien**
+- Definir primero la base de red y su contrato (`ApiClient`, `TokenStorage`, `SessionManager`) permitió que login, usuarios y recursos avanzaran en paralelo.
+- Cada cambio entró por Pull Request a `develop` con revisión de otra persona.
+- Pasamos de la prueba manual a tests automatizados: unitarios, de red y Espresso en dispositivo real.
+- El backend quedó desplegado por HTTPS y la app se conecta sin excepciones de texto plano.
+- El Accessibility Scanner marcó fallas reales (toolbar, contraste, perfil) y las corregimos.
+
+**Hay que mejorar**
+- Varias tareas arrancaron tarde y se juntaron en los últimos días, igual que en el Sprint 1.
+- La salida de Ale a mitad de Sprint obligó a redistribuir tareas sobre la marcha.
+- Varios tenían el mail sin vincular a GitHub y sus commits no figuraban (#16).
+- Los Issues se cargaron todos juntos el 12/10. El tablero tiene que ir al día durante el Sprint.
+
+**Acciones para el próximo Sprint**
+1. Crear y asignar los Issues el primer día del Sprint.
+2. Verificar el mail de GitHub de cada uno antes de empezar a commitear.
+3. Dailies cortas, tres veces por semana, con registro escrito en el grupo.
+4. Integrar a `develop` cada tarea terminada, sin esperar al último día.
 
 ---
 
@@ -106,7 +123,7 @@ Estado al 14/10/2026:
 - [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman). *(Pasan 113 JVM y 7 Espresso; Newman tiene 3 fallas de tiempo en el login, Issue #53.)*
 - [ ] Cada integrante es autor de al menos un test automatizado y de un hallazgo de accesibilidad. *(Falta verificar los aportes de Gerardo y de Roni.)*
 - [ ] Todos los integrantes tienen commits propios en `main`. *(Falta verificarlo para quienes siguen en el equipo.)*
-- [ ] Wiki actualizada: Scrum, Testing y Ciberseguridad. *(Testing y Ciberseguridad al día; en Scrum falta registrar los datos de la Review y de la Retro.)*
+- [ ] Wiki actualizada: Scrum, Testing y Ciberseguridad. *(Testing, Ciberseguridad, Scrum y Bitácora al día; falta publicar el APK y el video.)*
 - [ ] Release publicada con el APK y video grupal enlazado.
 
 ---
