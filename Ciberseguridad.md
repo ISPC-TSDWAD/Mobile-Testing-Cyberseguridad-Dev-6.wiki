@@ -328,10 +328,21 @@ Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corr
 | Cambio | Enlace | Rama de GitHub | Desplegado en PythonAnywhere |
 |:---|:---|:---|:---|
 | App: modo oscuro y mensajes `429`/`409` | PR #46 | Integrado en `develop` y en `main` (PR #47) | No aplica (es la app) |
-| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | **Pendiente de verificar** |
-| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | **Pendiente de verificar** |
+| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | Desplegado el 14/10/2026 (`main` `9d12b47`); **protecciones pendientes de verificar** |
+| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | Desplegado el 14/10/2026 (`main` `9d12b47`); **protecciones pendientes de verificar** |
 
-Rama y hash desplegados: _se completan despues del Reload_. Fecha y resultado de la verificacion: _se completan con el reporte (sin tokens ni contrasenas)_.
+**Desplegado:** rama `main`, hash `9d12b471cf69665ae335c7998a713be84e997db8`, actualizado con `git pull --ff-only` (sin cambios locales descartados; solo `Backend/staticfiles/` sin versionar) y *Reload* el 14/10/2026 a las 21:45 (hora de Argentina). `manage.py check` sin problemas y sin migraciones pendientes.
+
+**Comprobado en el servidor desplegado (14/10/2026):**
+
+| Comprobacion | Resultado |
+|:---|:---|
+| `GET /api/users/` y `GET /api/pedagogia/categorias/` sin token | `401` |
+| Login con un usuario inexistente | `401` |
+| `security.log` registra `ACCESS_DENIED` y `LOGIN_FAILED` de esas pruebas | Si |
+| `security.log` sin contrasenas ni tokens (busqueda de `eyJ`, `password=`, `Bearer`) | 0 coincidencias |
+
+**Pendiente de verificar en el servidor**, porque necesita las cuentas de prueba: protecciones por rol (asesor sobre catalogos, `es_plantilla_base`, `copia_de`, `set-plantilla`), scripts rechazados al crear y al copiar, `409` en catalogos en uso, perfiles ajenos, contrasena debil y limite de login (`429`). Hasta tener ese reporte, PSM-07, PSM-08 y las correcciones del PR #68 no se dan por verificadas en produccion.
 
 **Casos de seguridad de la planilla consolidada** ([`Planilla_Test_Cases.csv`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/testing/Planilla_Test_Cases.csv)), uno por integrante:
 
