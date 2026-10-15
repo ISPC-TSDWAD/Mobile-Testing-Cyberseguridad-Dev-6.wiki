@@ -17,6 +17,7 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 | Evidencia de seguridad (403, claims, HTTPS) | [Ciberseguridad](Ciberseguridad) |
 | Ceremonias Scrum del Sprint 2 | [Scrum](Scrum) |
 | Bitácora: notas, devoluciones y documentos de trabajo | [Bitacora](Bitacora) |
+| Documentación del proyecto (IEEE 830) | [IEEE830](IEEE830) |
 | Plan de pruebas y resultados | [Testing](Testing) · [Pruebas manuales](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) · [Pruebas unitarias](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_UNITARIAS.md) · [Espresso](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/EVIDENCIA_ESPRESSO.md) |
 | Informe de accesibilidad | [INFORME_ACCESIBILIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/accesibilidad/INFORME_ACCESIBILIDAD.md) |
 | Guion del video de seguridad | [GUION_VIDEO_SEGURIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/seguridad/GUION_VIDEO_SEGURIDAD.md) |
@@ -32,6 +33,7 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 - [Historias de Usuario](Historias-de-Usuario) — Product Backlog movil, criterios de aceptacion y tareas tecnicas.
 - [Ceremonias Scrum](Scrum) — Bitacora de reuniones: Sprint Planning, Dailies, Review y Retrospectiva.
 - [Requerimientos del Sistema](Requerimientos) — Requerimientos funcionales y no funcionales del cliente movil.
+- [Documentación del proyecto (IEEE 830)](IEEE830) — Especificación de requisitos, su correspondencia con IEEE 830 y los anexos de cada Sprint.
 - [Bitácora](Bitacora) — Registro de reuniones, devoluciones docentes, documentos colaborativos y evidencias de verificación.
 
 ### 2. Project Charter (PMI)
