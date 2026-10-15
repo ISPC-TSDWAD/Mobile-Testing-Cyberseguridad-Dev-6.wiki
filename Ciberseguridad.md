@@ -358,3 +358,12 @@ Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corr
 | SEC-04 | Un token manipulado es rechazado | Roni Duncan | `tests/api/reporte_newman.json` |
 
 **Pendiente, no implementado:** la renovacion automatica del token con el *refresh token* y la revocacion de la sesion en el servidor (PSM-04 sigue en "Parcial"). Quedan para el Sprint 3.
+
+
+## Actualización de cierre del cliente y rol maquetador — 14/10/2026
+
+Gonzalo Velasco verificó el rol maquetador contra el servidor: 13 comprobaciones aprobadas y limpieza sin errores. Este recorrido complementa el caso omitido del reporte de despliegue; no reemplaza sus otros resultados. [Reporte sanitizado](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/tests/api/reporte_maquetador.json).
+
+PSM-11: implementada la ofuscación R8 y reducción de recursos para release 0.2.0, responsable Gonzalo Velasco. APK release compilado y firmado, con reglas para modelos y Retrofit/Gson. Se comprobaron los tres temas y persistencia con el código minificado en dispositivo real. La comprobación visual completa de recursos del release queda pendiente: el recorrido se interrumpió al cambiar a Ajustes del sistema. No se declara una verificación completa de red en release. [Empaquetado](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/EMPAQUETADO.md).
+
+PSM-07: vista previa segura integrada por el PR #48, con JavaScript y accesos a archivos deshabilitados, validación de contenido y enlaces HTTPS con confirmación. El PR #55 agrega evidencia del flujo de navegador en dispositivo. PSM-04 mantiene pendientes renovación y revocación; no se declaran implementadas.
