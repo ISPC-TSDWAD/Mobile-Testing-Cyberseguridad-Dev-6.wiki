@@ -74,7 +74,7 @@ Otros commits de Roni en `main`: plan de pruebas [`c37c6e8`](https://github.com/
 
 ## 8. Coordinación del equipo (capturas reales)
 
-Capturas de los canales que usa el equipo para coordinarse: llamada de voz en Discord y el grupo de WhatsApp «TDWA - PIntegrador». Documentan el trabajo conjunto durante el Sprint 2. **No reemplazan el registro de la Review ni de la Retrospective**, que se agrega en [Scrum](Scrum) cuando se celebren.
+Capturas de los canales que usa el equipo para coordinarse: llamada de voz en Discord y el grupo de WhatsApp «TDWA - PIntegrador». Documentan el trabajo conjunto durante el Sprint 2. **No son el registro de la Review ni de la Retrospective**: esas dos ceremonias están documentadas en [Scrum](Scrum) como ejercicio de simulación, con la autorización de la cátedra.
 
 | Captura | Qué muestra |
 |:---|:---|
