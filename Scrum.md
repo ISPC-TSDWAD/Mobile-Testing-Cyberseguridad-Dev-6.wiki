@@ -88,7 +88,7 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 - Casos manuales 10 a 18 (tema y vista previa) en el celular, en claro y oscuro.
 - Issue #28 (auditoría de accesibilidad, abierto por lo anterior) y bug de latencia #53 (login y alta de usuario sobre los 800 ms). Los Issues #27, #29 y #52 ya están cerrados.
 - Renovación automática del access token y revocación de sesión (quedan para el Sprint 3: al vencer, se vuelve a iniciar sesión).
-- Política PSM-11 sin responsable: la asignación queda por definir.
+- Política PSM-11 (ofuscación del release): implementada con R8 en la release 0.2.0; su responsable figura en la wiki de [Ciberseguridad](Ciberseguridad).
 
 **Cambios en el equipo:** Ale dejó el curso durante el Sprint 2 y Daniela poco después; sus Issues pasaron a Gonzalo y Jonathan (ver Daily 3 y Daily 4).
 
