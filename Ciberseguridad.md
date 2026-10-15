@@ -238,20 +238,20 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 
 | ID | Politica | Estado | Donde se ve |
 |:---:|:---|:---|:---|
-| PSM-01 | Contrasenas robustas | Hecha en la app. La API tambien exige la regla (PR #68, integrado en `main`; **desplegado: pendiente de verificar**) | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
+| PSM-01 | Contrasenas robustas | Hecha en la app y en la API (PR #68), verificada en el servidor desplegado el 14/10/2026 | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
 | PSM-02 | Almacenamiento cifrado | Hecha (memoria en Android 5) | `EncryptedTokenStorage`, `TokenStorageProvider`, `allowBackup="false"` |
 | PSM-03 | Cifrado en transito | Hecha | `network_security_config.xml` sin excepciones, `usesCleartextTraffic="false"` |
 | PSM-04 | Control de sesiones | Parcial: sesion que vence y se borra al salir. Falta renovar con *refresh* y revocarlo en el servidor | `SessionManager`, `JwtUtil.estaVencido` |
-| PSM-05 | Permisos por rol | Hecha en la app y en `users`. Perfiles ajenos: PR #68, integrado en `main`; **desplegado: pendiente de verificar** | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
+| PSM-05 | Permisos por rol | Hecha en la app y en el backend (`403` en `set-role`, perfiles ajenos y catalogos), verificada en el servidor desplegado el 14/10/2026 | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
 | PSM-06 | Minimo permiso en el manifiesto | Hecha | Solo `INTERNET`; solo el lanzador esta `exported` |
-| PSM-07 | Contenido remoto sin scripts | Parcial: el codigo que rechaza el contenido peligroso esta en `main` (PR #67 y #69); **falta comprobarlo en el servidor desplegado**. La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
-| PSM-08 | Limitacion de peticiones | En `main` (PR #67 y #69). **Falta comprobar el `429` en el servidor desplegado** (seccion 8) | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
+| PSM-07 | Contenido remoto sin scripts | Parcial: el servidor rechaza el contenido peligroso (verificado en el desplegado el 14/10/2026). La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
+| PSM-08 | Limitacion de peticiones | Hecha y verificada en el servidor desplegado el 14/10/2026: `429` tras el limite y acceso recuperado pasado el minuto | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
 | PSM-09 | Secretos fuera del repositorio | Hecha | `.gitignore` (`*.keystore`, `keystore.properties`, `.env`) |
 | PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
 | PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
 | PSM-12 | Auditorias periodicas | En curso: esta seccion es el acta del Sprint 2 | Esta pagina |
 | PSM-13 | Proteccion de datos personales | Parcial: minimizacion y cifrado hechos. Faltan la aceptacion de terminos y condiciones y el boton de arrepentimiento, diferidos desde el Sprint 1 | `EncryptedTokenStorage`, `allowBackup="false"` |
-| PSM-14 | Registro de eventos | Hecha en el codigo. Evidencia en servidor del 12/10; **se repite en el servidor desplegado** (seccion 8) | `security.log`, seccion 5.4 |
+| PSM-14 | Registro de eventos | Hecha; el log del servidor desplegado registra los eventos y no guarda contrasenas ni tokens (14/10/2026) | `security.log`, seccion 5.4 |
 
 ### 6.4 Casos de prueba de seguridad
 
@@ -313,9 +313,9 @@ Una revision posterior encontro tres problemas mas. Se corrigen en el PR [#68 de
 
 | # | Problema | Correccion | Estado |
 |:---:|:---|:---|:---|
-| 5 | `IsAdminOrOwner` dejaba leer el perfil de cualquier usuario a cualquier autenticado | Un usuario comun solo accede a su propio perfil (`403` con otro) | Integrado en `main` (PR #68 y #69); desplegado: pendiente de verificar |
-| 6 | El alta, la edicion y `change-password` no aplicaban la regla robusta (`change-password` aceptaba 6 caracteres) | La API exige mas de 8 caracteres con letra, numero y caracter especial (`users/password_rules.py`) | Integrado en `main` (PR #68 y #69); desplegado: pendiente de verificar |
-| 7 | Al editar una plantilla, la copia del asesor perdia titulo, descripcion, URL, categoria y asignatura | La copia conserva lo que el asesor cambio y hereda el resto; la plantilla base no se toca | Integrado en `main` (PR #68 y #69); desplegado: pendiente de verificar |
+| 5 | `IsAdminOrOwner` dejaba leer el perfil de cualquier usuario a cualquier autenticado | Un usuario comun solo accede a su propio perfil (`403` con otro) | Integrado en `main` (PR #68 y #69), desplegado y verificado el 14/10/2026 |
+| 6 | El alta, la edicion y `change-password` no aplicaban la regla robusta (`change-password` aceptaba 6 caracteres) | La API exige mas de 8 caracteres con letra, numero y caracter especial (`users/password_rules.py`) | Integrado en `main` (PR #68 y #69), desplegado y verificado el 14/10/2026 |
+| 7 | Al editar una plantilla, la copia del asesor perdia titulo, descripcion, URL, categoria y asignatura | La copia conserva lo que el asesor cambio y hereda el resto; la plantilla base no se toca | Integrado en `main` (PR #68 y #69), desplegado y verificado el 14/10/2026 |
 
 Contrato con la app: `RecursoFormActivity` ya manda en el `PUT` titulo, descripcion, tipo, categoria, asignatura y URL, que son los campos que la copia conserva; el `contenido` no se envia y se hereda.
 
@@ -328,8 +328,8 @@ Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corr
 | Cambio | Enlace | Rama de GitHub | Desplegado en PythonAnywhere |
 |:---|:---|:---|:---|
 | App: modo oscuro y mensajes `429`/`409` | PR #46 | Integrado en `develop` y en `main` (PR #47) | No aplica (es la app) |
-| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | Desplegado el 14/10/2026 (`main` `9d12b47`); **protecciones pendientes de verificar** |
-| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | Desplegado el 14/10/2026 (`main` `9d12b47`); **protecciones pendientes de verificar** |
+| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | Desplegado el 14/10/2026 (`main` `9d12b47`); protecciones verificadas el 14/10/2026 |
+| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | Desplegado el 14/10/2026 (`main` `9d12b47`); protecciones verificadas el 14/10/2026 |
 
 **Desplegado:** rama `main`, hash `9d12b471cf69665ae335c7998a713be84e997db8`, actualizado con `git pull --ff-only` (sin cambios locales descartados; solo `Backend/staticfiles/` sin versionar) y *Reload* el 14/10/2026 a las 21:45 (hora de Argentina). `manage.py check` sin problemas y sin migraciones pendientes.
 
@@ -342,7 +342,7 @@ Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corr
 | `security.log` registra `ACCESS_DENIED` y `LOGIN_FAILED` de esas pruebas | Si |
 | `security.log` sin contrasenas ni tokens (busqueda de `eyJ`, `password=`, `Bearer`) | 0 coincidencias |
 
-**Pendiente de verificar en el servidor**, porque necesita las cuentas de prueba: protecciones por rol (asesor sobre catalogos, `es_plantilla_base`, `copia_de`, `set-plantilla`), scripts rechazados al crear y al copiar, `409` en catalogos en uso, perfiles ajenos, contrasena debil y limite de login (`429`). Hasta tener ese reporte, PSM-07, PSM-08 y las correcciones del PR #68 no se dan por verificadas en produccion.
+**Verificado en el servidor desplegado (14/10/2026, `main` `9d12b47`): 29 casos OK, 0 con falla, 1 omitido.** Reporte sin tokens ni contrasenas: [Verificacion-Despliegue-2026-10-14](Verificacion-Despliegue-2026-10-14). Cubre: asesor sin escritura en catalogos, `es_plantilla_base`/`copia_de` y `set-plantilla` denegados al asesor, admin con `set-plantilla`, scripts rechazados al crear y al copiar, `409` en catalogos en uso, copia que conserva los cambios, perfiles ajenos `403`, contrasena debil `400` y limite de login (`429` tras 9 intentos fallidos y acceso recuperado pasado el minuto). Queda sin verificar en el servidor el rol maquetador (sin cuenta de prueba); lo cubren las pruebas automaticas.
 
 **Casos de seguridad de la planilla consolidada** ([`Planilla_Test_Cases.csv`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/testing/Planilla_Test_Cases.csv)), uno por integrante:
 
