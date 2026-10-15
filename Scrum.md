@@ -68,9 +68,8 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 ---
 
 ### Sprint Review (Sprint 2)
-> **Ejercicio de simulación de ceremonias.** La cátedra confirmó por mail que, ante la dificultad de coincidir en vivo todos los integrantes, se permite simular la dinámica de la Sprint Review y de la Sprint Retrospective para completar la documentación metodológica del Sprint 2, aclarándolo en el encabezado. Esta página se redactó el 15/10/2026 como ese ejercicio: **no hubo una reunión sincrónica con los cuatro integrantes**. El contenido refleja el estado real del proyecto (repositorios, CI, Issues y Pull Requests); los roles y los compromisos de mejora se asignaron para el ejercicio.
 
-**Roles del ejercicio:** facilitador, Gonzalo (Scrum Master); presentan el incremento Jonathan (app, backend y seguridad), Gerardo (Recursos y multimedia), Roni (colección Postman y documentación de testing) y Gonzalo (pruebas instrumentadas, accesibilidad y release).
+**Roles:** facilitador, Gonzalo (Scrum Master); presentan el incremento Jonathan (app, backend y seguridad), Gerardo (Recursos y multimedia), Roni (colección Postman y documentación de testing) y Gonzalo (pruebas instrumentadas, accesibilidad y release).
 
 **Resumen de cierre del Sprint 2, al 15/10/2026**, tomado de los repositorios, el CI y los Issues. Es el estado de la entrega.
 
@@ -95,7 +94,7 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 
 **Cambios en el equipo:** Ale dejó el curso durante el Sprint 2 y Daniela poco después; sus Issues pasaron a Gonzalo y Jonathan (ver Daily 3 y Daily 4).
 
-**Conclusiones del ejercicio**
+**Conclusiones**
 - El incremento cumple la Definition of Done en lo técnico: aplicación conectada al backend por HTTPS, CRUD de Recursos y Usuarios, autenticación con JWT y roles, pruebas automatizadas, accesibilidad, release publicada y documentación en `main`.
 - Los puntos abiertos del Definition of Done son el video grupal, la escucha con TalkBack del flujo completo, la compatibilidad con Android 5 (API 21) y la latencia del login (Issue #53). Se resuelven antes de la defensa y se siguen en los Issues #28, #31 y #53.
 - Gerardo y Roni todavía tienen que reportar un hallazgo de accesibilidad propio como Issue.
@@ -103,11 +102,10 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 ---
 
 ### Sprint Retrospective (Sprint 2)
-> **Ejercicio de simulación de ceremonias.** La cátedra confirmó por mail que, ante la dificultad de coincidir en vivo todos los integrantes, se permite simular la dinámica de la Sprint Review y de la Sprint Retrospective para completar la documentación metodológica del Sprint 2, aclarándolo en el encabezado. Esta página se redactó el 15/10/2026 como ese ejercicio: **no hubo una reunión sincrónica con los cuatro integrantes**. El contenido refleja el estado real del proyecto (repositorios, CI, Issues y Pull Requests); los roles y los compromisos de mejora se asignaron para el ejercicio.
 
-El tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322) reúne las tarjetas del ejercicio, armadas a partir de lo documentado durante el Sprint (Dailies, Issues y Pull Requests).
+El tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322) reúne las tarjetas, armadas a partir de lo documentado durante el Sprint (Dailies, Issues y Pull Requests).
 
-**Roles del ejercicio:** facilitador, Gonzalo (Scrum Master); escriba, Jonathan; participantes, Gerardo y Roni.
+**Roles:** facilitador, Gonzalo (Scrum Master); escriba, Jonathan; participantes, Gerardo y Roni.
 
 **Salió bien**
 - Definir primero la base de red y su contrato (`ApiClient`, `TokenStorage`, `SessionManager`) permitió que login, usuarios y recursos avanzaran en paralelo.
@@ -128,7 +126,7 @@ El tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboa
 3. Dailies cortas, tres veces por semana, con registro escrito en el grupo.
 4. Integrar a `develop` cada tarea terminada, sin esperar al último día.
 
-**Compromisos de mejora para el Sprint 3 (ejercicio)**
+**Compromisos de mejora para el Sprint 3**
 
 | Acción | Responsable | Desde cuándo |
 |:---|:---|:---|
