@@ -1,6 +1,6 @@
 # Ciberseguridad — Sprint 1 y Sprint 2
 
-**Proyecto:** EduTools Mobile · **Equipo:** DEV6 · **Evidencia:** 2
+**Proyecto:** EduTools Mobile · **Equipo:** DEV6 · **Evidencia:** 2 (Sprint 1) y 3 (Sprint 2)
 
 ---
 
@@ -10,7 +10,7 @@
 |:---|:---|
 | Plan de seguridad del Proyecto Integrador — Evidencia N.2 (datos y principios CIA, clasificacion de datos sensibles, mecanismos de proteccion) | [Documento colaborativo](https://docs.google.com/document/d/16HC2LHAWWaxBdfk89M1nlIFZkRZtYlht/edit) |
 | PDF descargado del documento anterior | [Documentacion_Ciberseguridad_AppEduTools.pdf](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/Documentacion_Ciberseguridad_AppEduTools.pdf) |
-| Curso *Introduccion a la Ciberseguridad* — Cisco Networking Academy, modulos 1 a 3 | (<img width="469" height="497" alt="{36DD785A-5D82-4CD0-BD11-3D14FCC7E8A1}" src="https://github.com/user-attachments/assets/355c45ca-571d-442d-84d1-9fc8292bf2bc" />)
+| Curso *Introduccion a la Ciberseguridad* — Cisco Networking Academy, modulos 1 a 3 | <img width="469" height="497" alt="{36DD785A-5D82-4CD0-BD11-3D14FCC7E8A1}" src="https://github.com/user-attachments/assets/355c45ca-571d-442d-84d1-9fc8292bf2bc" />
 
  |
 
@@ -27,14 +27,14 @@ Cada politica indica la vulnerabilidad o el ataque que previene, la frecuencia d
 | **PSM-01** | **Contrasenas robustas.** Mas de 8 caracteres, con al menos una letra, un numero y un caracter especial. | Ataques de fuerza bruta y de diccionario. | `Validador.mensajePassword` en el cliente (el Registro dice que le falta a la contrasena antes de enviar) y validadores de contrasena de Django en el servidor. | Revision por Sprint | Jonathan Guillen |
 | **PSM-02** | **Almacenamiento cifrado de credenciales.** Los tokens JWT nunca se guardan en `SharedPreferences` en texto plano ni en la base de datos local. | Robo de tokens en un dispositivo comprometido o con acceso root; extraccion del backup de la aplicacion. | `EncryptedSharedPreferences` de AndroidX Security con clave maestra en el Keystore del sistema, y `android:allowBackup="false"` en el manifiesto. | Revision por Sprint | Gonzalo Velasco |
 | **PSM-03** | **Cifrado en transito.** Toda comunicacion con la API viaja sobre HTTPS con TLS 1.2 o superior. | Intercepcion de credenciales y tokens en redes publicas (*man in the middle*); degradacion a HTTP. | `network_security_config.xml` con `cleartextTrafficPermitted="false"` en la configuracion base. Sin excepciones: se elimino la del host de desarrollo `10.0.2.2`. | Revision por release | Jonathan Guillen |
-| **PSM-04** | **Control de sesiones.** Vida corta del token de acceso, renovacion por *refresh token* y cierre de sesion que invalida las credenciales locales y del servidor. | Reutilizacion de un token robado; sesiones que nunca expiran. | Access token de vida corta y refresh token rotatorio con lista de revocacion en el servidor. El cierre de sesion limpia el almacenamiento cifrado y limpia la pila de Activities con `FLAG_ACTIVITY_CLEAR_TASK`. | Auditoria mensual | Jonathan Guillen |
+| **PSM-04** | **Control de sesiones.** Vida corta del token de acceso, renovacion por *refresh token* y cierre de sesion que invalida las credenciales locales y del servidor. | Reutilizacion de un token robado; sesiones que nunca expiran. | Diseno objetivo: access token de vida corta y refresh token rotatorio con lista de revocacion en el servidor. Implementado hasta el Sprint 2: el token vence y la sesion local se borra al salir; la renovacion con refresh y la revocacion en el servidor quedan para el Sprint 3 (ver 6.3). El cierre de sesion limpia el almacenamiento cifrado y limpia la pila de Activities con `FLAG_ACTIVITY_CLEAR_TASK`. | Auditoria mensual | Jonathan Guillen |
 | **PSM-05** | **Gestion de permisos por rol.** La interfaz habilita unicamente las acciones que corresponden al rol del usuario: `admin`, `asesor` o `maquetador`. | Escalada horizontal y vertical de privilegios; acceso a objetos de otro usuario (OWASP A01, *Broken Object Level Authorization*). | Autorizacion efectiva en el servidor mediante el permiso `IsAdminOrOwner` y restriccion del `queryset`. El cliente oculta los controles, pero nunca es la unica barrera. | Auditoria por Sprint | Jonathan Guillen |
 | **PSM-06** | **Principio de minimo permiso en el manifiesto.** La aplicacion declara solo los permisos que necesita. | Superficie de ataque ampliada; rechazo en la revision de la tienda. | Unicamente `INTERNET`. Ninguna Activity interna se declara `exported`, salvo el lanzador. | Revision por release | Jonathan Guillen |
-| **PSM-07** | **Contenido remoto sin scripts.** El campo `contenido` de un recurso no puede traer scripts, y el dia que la app lo muestre sera sin ejecutarlos. | Inyeccion de scripts (XSS) desde contenido cargado por otro usuario. | El servidor rechaza con `400` el contenido con `<script>`, `<iframe>`, `javascript:` o atributos de evento. Del lado de la app, cuando se agregue la vista previa, `WebView` con `setJavaScriptEnabled(false)`. | Revision por Sprint | Jonathan Guillen |
+| **PSM-07** | **Contenido remoto sin scripts.** El campo `contenido` de un recurso no puede traer scripts, y el dia que la app lo muestre sera sin ejecutarlos. | Inyeccion de scripts (XSS) desde contenido cargado por otro usuario. | El servidor rechaza con `400` el contenido con `<script>`, `<iframe>`, `javascript:` o atributos de evento. Del lado de la app, la vista previa (PR #48) usa `WebView` con `setJavaScriptEnabled(false)`. | Revision por Sprint | Jonathan Guillen |
 | **PSM-08** | **Limitacion de peticiones.** El servidor limita la cantidad de intentos de autenticacion por origen. | Fuerza bruta distribuida sobre el endpoint de login; agotamiento de recursos. | `ScopedRateThrottle` de DRF sobre `api/token/`: 10 intentos por minuto y origen, configurable con la variable `THROTTLE_LOGIN`. Pasado el limite responde `429` y la app muestra "Demasiados intentos". | Auditoria por Sprint | Jonathan Guillen |
 | **PSM-09** | **No exposicion de secretos en el repositorio.** Claves de firma, archivos `.env` y keystores quedan fuera del control de versiones. | Filtracion de credenciales de produccion a traves del historial de Git. | Reglas en `.gitignore` para `*.jks`, `*.keystore`, `keystore.properties` y `.env`. Verificacion del historial antes de cada release. | Verificacion por commit | Gonzalo Velasco |
 | **PSM-10** | **Validacion de entrada en cliente y servidor.** Todo campo de formulario se valida en ambos extremos. | Inyeccion de datos malformados; corrupcion de la integridad de la base. | Validacion de tipo y longitud en los `TextInputLayout` y validacion autoritativa en los *serializers* de DRF. | Revision por Sprint | Roni Duncan Gonzales Martinez |
-| **PSM-11** | **Ofuscacion del release.** El APK de produccion se compila con reduccion y ofuscacion de codigo. | Ingenieria inversa del cliente para descubrir endpoints y logica de negocio. | `minifyEnabled true` en el *build type* `release`, con reglas de `keep` para los modelos serializados. | Por release | Por definir (sin responsable asignado) |
+| **PSM-11** | **Ofuscacion del release.** El APK de produccion se compila con reduccion y ofuscacion de codigo. | Ingenieria inversa del cliente para descubrir endpoints y logica de negocio. | `minifyEnabled true` en el *build type* `release`, con reglas de `keep` para los modelos serializados. | Por release | Gonzalo Velasco |
 | **PSM-12** | **Auditorias periodicas.** Revision programada del cumplimiento de las politicas anteriores. | Deriva de configuracion: politicas que se definen y luego se abandonan. | Revision al cierre de cada Sprint, con acta en esta pagina de la Wiki. Uso de Accessibility Scanner y de la inspeccion de red de Android Studio como apoyo. | Al cierre de cada Sprint | Gonzalo Velasco (Scrum Master) |
 | **PSM-13** | **Proteccion de datos personales.** La app guarda solo lo imprescindible (usuario y tokens) y nunca la contrasena. Los datos que guarda van cifrados y fuera de los backups. | Exposicion de datos personales por un dispositivo perdido, un backup o un log. | `EncryptedTokenStorage`, `allowBackup="false"`, contrasenas hasheadas con PBKDF2 en el servidor y logs sin contrasenas ni tokens. | Revision por Sprint | Jonathan Guillen |
 | **PSM-14** | **Registro de eventos de seguridad.** El servidor registra logins fallidos, accesos denegados y cambios de rol. | Ataques que pasan sin dejar rastro; imposibilidad de investigar un incidente. | `Backend/logs/security.log` con rotacion a 1 MB (seccion 5.4). | Auditoria por Sprint | Jonathan Guillen |
@@ -80,12 +80,11 @@ Un JWT valido es utilizable por quien lo posea hasta que expira: no se puede rev
 3. Respuesta: { access, refresh }
 4. Se persisten en EncryptedSharedPreferences
 5. Cada peticion posterior incluye:  Authorization: Bearer <access>
-6. Ante un 401 por token expirado:
+6. (Previsto para el Sprint 3; hoy la app no renueva el access sola) Ante un 401 por token expirado:
        POST /api/token/refresh/  { refresh }
        → nuevo access → se reintenta la peticion original una sola vez
 7. Si el refresh tambien falla: se limpia el almacenamiento y se vuelve al acceso
-8. Cierre de sesion: se revoca el refresh en el servidor y se limpia el
-   almacenamiento local y la pila de Activities
+8. Cierre de sesion: se limpia el almacenamiento local y la pila de Activities (la revocacion del refresh en el servidor queda para el Sprint 3)
 ```
 
 ### 3.6 Tratamiento de las contrasenas
@@ -104,7 +103,7 @@ Las contrasenas **se hashean, no se cifran**: no existe operacion inversa. Djang
 - [ ] Enlace al documento de Ciberseguridad publicado con permiso de comentador.
 - [ ] PDF del documento cargado en el repositorio y enlazado desde esta pagina.
 
-> **Implementacion diferida al Sprint 2:** desarrollo efectivo de la autenticacion y la autorizacion por perfiles, casos de prueba basados en politicas de seguridad (uno por integrante), boton de arrepentimiento, aceptacion de terminos y condiciones y cumplimiento de la normativa de proteccion de datos personales.
+> **Implementacion diferida al Sprint 2 (el estado real esta en 6.3):** desarrollo efectivo de la autenticacion y la autorizacion por perfiles, casos de prueba basados en politicas de seguridad (uno por integrante), boton de arrepentimiento, aceptacion de terminos y condiciones y cumplimiento de la normativa de proteccion de datos personales.
 
 ---
 
@@ -248,7 +247,7 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 | PSM-08 | Limitacion de peticiones | Hecha y verificada en el servidor desplegado el 14/10/2026: `429` tras el limite y acceso recuperado pasado el minuto | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
 | PSM-09 | Secretos fuera del repositorio | Hecha | `.gitignore` (`*.keystore`, `keystore.properties`, `.env`) |
 | PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
-| PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
+| PSM-11 | Ofuscacion del release | Hecha en el release 0.2.0 (R8 y reduccion de recursos). Falta la comprobacion visual completa de recursos en el APK release | Actualizacion de cierre de esta pagina |
 | PSM-12 | Auditorias periodicas | En curso: esta seccion es el acta del Sprint 2 | Esta pagina |
 | PSM-13 | Proteccion de datos personales | Parcial: minimizacion y cifrado hechos. Faltan la aceptacion de terminos y condiciones y el boton de arrepentimiento, diferidos desde el Sprint 1 | `EncryptedTokenStorage`, `allowBackup="false"` |
 | PSM-14 | Registro de eventos | Hecha; el log del servidor desplegado registra los eventos y no guarda contrasenas ni tokens (14/10/2026) | `security.log`, seccion 5.4 |
@@ -280,7 +279,7 @@ Tambien se corrigio el rol "docente": no existe en el modelo, solo `admin`, `ase
 
 ### 6.6 Responsables
 
-Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint; PSM-13 y PSM-14 tambien quedan a su cargo. PSM-11 queda pendiente: no esta implementada. La asignacion queda por definir; mientras tanto no tiene responsable. Al implementarla hay que probar que la ofuscacion no rompa Retrofit ni Gson. La redistribucion de tareas esta en la pagina de Scrum.
+Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint; PSM-13 y PSM-14 tambien quedan a su cargo. PSM-11 (ofuscacion R8) quedo implementada en el release 0.2.0, a cargo de Gonzalo Velasco. Al implementarla hay que probar que la ofuscacion no rompa Retrofit ni Gson. La redistribucion de tareas esta en la pagina de Scrum.
 
 ---
 
