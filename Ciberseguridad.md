@@ -238,20 +238,20 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 
 | ID | Politica | Estado | Donde se ve |
 |:---:|:---|:---|:---|
-| PSM-01 | Contrasenas robustas | Hecha | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
+| PSM-01 | Contrasenas robustas | Hecha en la app. La API tambien exige la regla (PR #68, **sin integrar ni desplegar**) | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
 | PSM-02 | Almacenamiento cifrado | Hecha (memoria en Android 5) | `EncryptedTokenStorage`, `TokenStorageProvider`, `allowBackup="false"` |
 | PSM-03 | Cifrado en transito | Hecha | `network_security_config.xml` sin excepciones, `usesCleartextTraffic="false"` |
 | PSM-04 | Control de sesiones | Parcial: sesion que vence y se borra al salir. Falta renovar con *refresh* y revocarlo en el servidor | `SessionManager`, `JwtUtil.estaVencido` |
-| PSM-05 | Permisos por rol | Hecha | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
+| PSM-05 | Permisos por rol | Hecha en la app y en `users`. Perfiles ajenos: PR #68 (abierto, **sin integrar ni desplegar**) | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
 | PSM-06 | Minimo permiso en el manifiesto | Hecha | Solo `INTERNET`; solo el lanzador esta `exported` |
-| PSM-07 | Contenido remoto sin scripts | Parcial: el servidor ya rechaza el contenido peligroso. La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
-| PSM-08 | Limitacion de peticiones | Hecha | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
+| PSM-07 | Contenido remoto sin scripts | Parcial: el codigo que rechaza el contenido peligroso esta en `develop` (PR #67); **falta comprobarlo en el servidor desplegado**. La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
+| PSM-08 | Limitacion de peticiones | En `develop` (PR #67). **Falta comprobar el `429` en el servidor desplegado** (seccion 8) | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
 | PSM-09 | Secretos fuera del repositorio | Hecha | `.gitignore` (`*.keystore`, `keystore.properties`, `.env`) |
 | PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
 | PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
 | PSM-12 | Auditorias periodicas | En curso: esta seccion es el acta del Sprint 2 | Esta pagina |
 | PSM-13 | Proteccion de datos personales | Parcial: minimizacion y cifrado hechos. Faltan la aceptacion de terminos y condiciones y el boton de arrepentimiento, diferidos desde el Sprint 1 | `EncryptedTokenStorage`, `allowBackup="false"` |
-| PSM-14 | Registro de eventos | Hecha | `security.log`, seccion 5.4 |
+| PSM-14 | Registro de eventos | Hecha en el codigo. Evidencia en servidor del 12/10; **se repite en el servidor desplegado** (seccion 8) | `security.log`, seccion 5.4 |
 
 ### 6.4 Casos de prueba de seguridad
 
@@ -306,3 +306,40 @@ estan en `pedagogia/tests_seguridad.py`.
 **Limites que quedan asentados:** la validacion del contenido es una lista de rechazo, no
 un sanitizador con lista blanca (queda `bleach` para el Sprint 3), y el contador del limite
 de login vive en la cache del proceso, asi que con varios workers el limite seria por worker.
+
+### 7.1 Tres fallas que quedaron fuera de #67
+
+Una revision posterior encontro tres problemas mas. Se corrigen en el PR [#68 del backend](https://github.com/ISPC-TSDWAD/ModPWeb--Dev6/pull/68) (rama `fix/seguridad-usuarios-y-copias`), con 15 tests nuevos: `python manage.py test users pedagogia` -> **57 tests OK**.
+
+| # | Problema | Correccion | Estado |
+|:---:|:---|:---|:---|
+| 5 | `IsAdminOrOwner` dejaba leer el perfil de cualquier usuario a cualquier autenticado | Un usuario comun solo accede a su propio perfil (`403` con otro) | PR abierto, sin integrar |
+| 6 | El alta, la edicion y `change-password` no aplicaban la regla robusta (`change-password` aceptaba 6 caracteres) | La API exige mas de 8 caracteres con letra, numero y caracter especial (`users/password_rules.py`) | PR abierto, sin integrar |
+| 7 | Al editar una plantilla, la copia del asesor perdia titulo, descripcion, URL, categoria y asignatura | La copia conserva lo que el asesor cambio y hereda el resto; la plantilla base no se toca | PR abierto, sin integrar |
+
+Punto a coordinar con Gerardo: que la app mande en el `PUT` de una plantilla los campos que el usuario edito. El backend ya los respeta.
+
+---
+
+## 8. Publicado y desplegado
+
+Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corriendo en `https://dev6.pythonanywhere.com`. Los tests locales no prueban que el servidor tenga las correcciones; se confirma con una verificacion despues del *Reload*.
+
+| Cambio | Enlace | Rama de GitHub | Desplegado en PythonAnywhere |
+|:---|:---|:---|:---|
+| App: modo oscuro y mensajes `429`/`409` | PR #46 | Integrado en `develop`; `develop` -> `main` en el PR #47 (abierto) | No aplica (es la app) |
+| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` | **Pendiente de verificar** |
+| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Abierto contra `develop` | **No desplegado** |
+
+Rama y hash desplegados: _se completan despues del Reload_. Fecha y resultado de la verificacion: _se completan con el reporte (sin tokens ni contrasenas)_.
+
+**Casos de seguridad de la planilla consolidada** ([`Planilla_Test_Cases.csv`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/testing/Planilla_Test_Cases.csv)), uno por integrante:
+
+| Caso | Que comprueba | Responsable | Evidencia |
+|:---:|:---|:---|:---|
+| SEC-01 | El token solo viaja con sesion y deja de enviarse al cerrar sesion | Gonzalo Velasco | `docs/pruebas/PRUEBAS_UNITARIAS.md` |
+| SEC-02 | Un asesor no puede listar usuarios | Jonathan Guillen | `docs/pruebas/PRUEBAS_UNITARIAS.md` |
+| SEC-03 | Un asesor no puede eliminar una plantilla base | Gerardo Romero | `tests/api/reporte_newman.json` |
+| SEC-04 | Un token manipulado es rechazado | Roni Duncan | `tests/api/reporte_newman.json` |
+
+**Pendiente, no implementado:** la renovacion automatica del token con el *refresh token* y la revocacion de la sesion en el servidor (PSM-04 sigue en "Parcial"). Quedan para el Sprint 3.
