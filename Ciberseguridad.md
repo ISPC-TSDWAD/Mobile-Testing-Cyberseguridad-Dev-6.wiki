@@ -238,14 +238,14 @@ Limites que quedan a la vista: el cierre de sesion borra los tokens del celular,
 
 | ID | Politica | Estado | Donde se ve |
 |:---:|:---|:---|:---|
-| PSM-01 | Contrasenas robustas | Hecha en la app. La API tambien exige la regla (PR #68, **sin integrar ni desplegar**) | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
+| PSM-01 | Contrasenas robustas | Hecha en la app. La API tambien exige la regla (PR #68, integrado en `main`; **desplegado: pendiente de verificar**) | `Validador.mensajePassword`, `RegistroActivity`, `ValidadorPasswordTest` |
 | PSM-02 | Almacenamiento cifrado | Hecha (memoria en Android 5) | `EncryptedTokenStorage`, `TokenStorageProvider`, `allowBackup="false"` |
 | PSM-03 | Cifrado en transito | Hecha | `network_security_config.xml` sin excepciones, `usesCleartextTraffic="false"` |
 | PSM-04 | Control de sesiones | Parcial: sesion que vence y se borra al salir. Falta renovar con *refresh* y revocarlo en el servidor | `SessionManager`, `JwtUtil.estaVencido` |
-| PSM-05 | Permisos por rol | Hecha en la app y en `users`. Perfiles ajenos: PR #68 (abierto, **sin integrar ni desplegar**) | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
+| PSM-05 | Permisos por rol | Hecha en la app y en `users`. Perfiles ajenos: PR #68, integrado en `main`; **desplegado: pendiente de verificar** | Seccion 5 de esta pagina (`403` en `set-role`), `JwtUtil` y botones segun el rol |
 | PSM-06 | Minimo permiso en el manifiesto | Hecha | Solo `INTERNET`; solo el lanzador esta `exported` |
-| PSM-07 | Contenido remoto sin scripts | Parcial: el codigo que rechaza el contenido peligroso esta en `develop` (PR #67); **falta comprobarlo en el servidor desplegado**. La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
-| PSM-08 | Limitacion de peticiones | En `develop` (PR #67). **Falta comprobar el `429` en el servidor desplegado** (seccion 8) | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
+| PSM-07 | Contenido remoto sin scripts | Parcial: el codigo que rechaza el contenido peligroso esta en `main` (PR #67 y #69); **falta comprobarlo en el servidor desplegado**. La app todavia no muestra el HTML del recurso | `validate_contenido` en `pedagogia/serializers.py` |
+| PSM-08 | Limitacion de peticiones | En `main` (PR #67 y #69). **Falta comprobar el `429` en el servidor desplegado** (seccion 8) | `ScopedRateThrottle` en `settings.py` y `throttle_scope` en `CustomTokenObtainPairView` |
 | PSM-09 | Secretos fuera del repositorio | Hecha | `.gitignore` (`*.keystore`, `keystore.properties`, `.env`) |
 | PSM-10 | Validacion de entrada | Hecha en el cliente (`Validador`, 19 tests) y en el servidor con los *serializers* de DRF | `ValidadorTest` |
 | PSM-11 | Ofuscacion del release | Pendiente (`minifyEnabled false`) | — |
@@ -280,7 +280,7 @@ Tambien se corrigio el rol "docente": no existe en el modelo, solo `admin`, `ase
 
 ### 6.6 Responsables
 
-Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint; PSM-13 y PSM-14 tambien quedan a su cargo. PSM-11 queda pendiente: no esta implementada. La redistribucion de tareas esta en la pagina de Scrum.
+Tras las salidas de Ale Corva (12/10) y Daniela Salvo (13/10), PSM-04 y PSM-05 pasan a Jonathan Guillen, que es quien las implemento y verifico en este Sprint; PSM-13 y PSM-14 tambien quedan a su cargo. PSM-11 queda pendiente: no esta implementada. Se propone asignarla a Gerardo, sujeto a que confirme que la toma; debe revisar la ofuscacion junto con la compilacion final y probar que no rompa Retrofit ni Gson. Hasta implementarla y verificarla sigue como pendiente. La redistribucion de tareas esta en la pagina de Scrum.
 
 ---
 
@@ -313,11 +313,11 @@ Una revision posterior encontro tres problemas mas. Se corrigen en el PR [#68 de
 
 | # | Problema | Correccion | Estado |
 |:---:|:---|:---|:---|
-| 5 | `IsAdminOrOwner` dejaba leer el perfil de cualquier usuario a cualquier autenticado | Un usuario comun solo accede a su propio perfil (`403` con otro) | PR abierto, sin integrar |
-| 6 | El alta, la edicion y `change-password` no aplicaban la regla robusta (`change-password` aceptaba 6 caracteres) | La API exige mas de 8 caracteres con letra, numero y caracter especial (`users/password_rules.py`) | PR abierto, sin integrar |
-| 7 | Al editar una plantilla, la copia del asesor perdia titulo, descripcion, URL, categoria y asignatura | La copia conserva lo que el asesor cambio y hereda el resto; la plantilla base no se toca | PR abierto, sin integrar |
+| 5 | `IsAdminOrOwner` dejaba leer el perfil de cualquier usuario a cualquier autenticado | Un usuario comun solo accede a su propio perfil (`403` con otro) | Integrado en `main` (PR #68 y #69); desplegado: pendiente de verificar |
+| 6 | El alta, la edicion y `change-password` no aplicaban la regla robusta (`change-password` aceptaba 6 caracteres) | La API exige mas de 8 caracteres con letra, numero y caracter especial (`users/password_rules.py`) | Integrado en `main` (PR #68 y #69); desplegado: pendiente de verificar |
+| 7 | Al editar una plantilla, la copia del asesor perdia titulo, descripcion, URL, categoria y asignatura | La copia conserva lo que el asesor cambio y hereda el resto; la plantilla base no se toca | Integrado en `main` (PR #68 y #69); desplegado: pendiente de verificar |
 
-Punto a coordinar con Gerardo: que la app mande en el `PUT` de una plantilla los campos que el usuario edito. El backend ya los respeta.
+Contrato con la app: `RecursoFormActivity` ya manda en el `PUT` titulo, descripcion, tipo, categoria, asignatura y URL, que son los campos que la copia conserva; el `contenido` no se envia y se hereda.
 
 ---
 
@@ -327,9 +327,9 @@ Un cambio **publicado** esta en una rama de GitHub. Uno **desplegado** esta corr
 
 | Cambio | Enlace | Rama de GitHub | Desplegado en PythonAnywhere |
 |:---|:---|:---|:---|
-| App: modo oscuro y mensajes `429`/`409` | PR #46 | Integrado en `develop`; `develop` -> `main` en el PR #47 (abierto) | No aplica (es la app) |
-| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` | **Pendiente de verificar** |
-| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Abierto contra `develop` | **No desplegado** |
+| App: modo oscuro y mensajes `429`/`409` | PR #46 | Integrado en `develop` y en `main` (PR #47) | No aplica (es la app) |
+| Backend: permisos de Pedagogia, `validate_contenido`, `set-plantilla`, limite de login | PR #67 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | **Pendiente de verificar** |
+| Backend: perfiles ajenos, contrasena robusta, copia de plantilla | PR #68 | Integrado en `develop` y en `main` (PR #69, hash de `main` `9d12b47`) | **Pendiente de verificar** |
 
 Rama y hash desplegados: _se completan despues del Reload_. Fecha y resultado de la verificacion: _se completan con el reporte (sin tokens ni contrasenas)_.
 
