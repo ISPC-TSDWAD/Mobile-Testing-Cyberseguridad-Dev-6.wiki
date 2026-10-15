@@ -68,23 +68,26 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 ---
 
 ### Sprint Review (Sprint 2)
-**Resumen de cierre del Sprint 2, al 14/10/2026**, tomado de los repositorios, el CI y los Issues.
+**Resumen de cierre del Sprint 2, al 15/10/2026**, tomado de los repositorios, el CI y los Issues. Es el estado de la entrega; la reunión de Review con el equipo todavía no se celebró y, cuando ocurra, se registran acá la fecha, los participantes y los acuerdos.
 
 **Entregado y verificado**
 - **App móvil:** login real con JWT y roles leídos del token, CRUD de Usuarios (solo admin; el asesor recibe 403), CRUD de Recursos contra la API, Registro con botón y contraseña robusta, token en `EncryptedSharedPreferences` y sesión que se restaura al abrir la app (Issues #22 a #26).
 - **Tema y vista previa (PR #48):** selector Claro / Oscuro / Según el sistema, guardado y aplicado a todas las pantallas, y vista previa del contenido HTML y del enlace en el detalle del recurso, con WebView sin JavaScript ni acceso a archivos y enlaces solo HTTPS. Revisado y aprobado por Gonzalo.
 - **Backend:** campos de privilegio de solo lectura, `is_staff` y `rol` como claims del JWT, `set-role` solo para admin, protección de perfiles ajenos y copia de plantillas con los cambios del asesor. Desplegado en PythonAnywhere desde `main` (`9d12b47`); la [verificación en el servidor](Verificacion-Despliegue-2026-10-14) dio 29 comprobaciones OK, 0 fallas y 1 omitida.
 - **Ciberseguridad:** políticas con responsable y frecuencia de revisión, relación con los requerimientos, autorización por rol, logs y casos de prueba, en la [Wiki de Ciberseguridad](Ciberseguridad) (Issue #30).
-- **Testing:** 113 tests JVM, 7 tests Espresso con `AccessibilityChecks`, colección Postman con Newman (24 requests, 114 assertions), planilla de 28 casos, matriz de trazabilidad e informe de accesibilidad. Detalle en [Testing](Testing).
+- **Testing:** 113 tests JVM, 21 instrumentados (Espresso, `AccessibilityChecks` en 11 pantallas y UI Automator), Newman con 47 requests y 208 comprobaciones (4 fallas de latencia, 0 funcionales), 13 comprobaciones del rol maquetador, planilla de 41 casos, matriz de trazabilidad e informe de accesibilidad. Detalle en [Testing](Testing).
+- **Release 0.2.0:** APK firmado, con R8 y reducción de recursos, publicado con su SHA-256 en [v0.2.0-sprint2](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/releases/tag/v0.2.0-sprint2). El cierre se integró en `main` por los PR #55, #56 y #57.
 - **CI:** el workflow de GitHub Actions corre en verde sobre `develop` y `main`.
-- **Milestone "Sprint 2 - Evidencia 3":** 23 Issues cerrados y 9 abiertos.
+- **Milestone "Sprint 2 - Evidencia 3":** 26 Issues cerrados y 6 abiertos.
 
 **Quedó pendiente (se arrastra o se asigna)**
-- APK y release publicados, y video grupal de 3 minutos (Issue #31).
-- Escucha con TalkBack, Accessibility Scanner en las pantallas restantes y compatibilidad en API 21/22.
+- Video grupal de 3 minutos y video de la explicación de seguridad (Issue #31); el APK y la release ya están publicados.
+- Review y Retrospective con el equipo: se registran cuando se celebren.
+- Escucha con TalkBack del flujo completo, Accessibility Scanner en las pantallas restantes y compatibilidad en API 21 (el emulador no llegó a iniciar en la PC usada).
+- Casos TC-22 (sin catálogos) y TC-27 (listado vacío) en entorno controlado.
 - Casos manuales 10 a 18 (tema y vista previa) en el celular, en claro y oscuro.
-- Issues #27, #28 y #29 de QA, hallazgo de accesibilidad #52 y bug de latencia #53 (login y alta de usuario sobre los 800 ms).
-- Renovación automática del access token (queda para el Sprint 3: al vencer, se vuelve a iniciar sesión).
+- Issue #28 (auditoría de accesibilidad, abierto por lo anterior) y bug de latencia #53 (login y alta de usuario sobre los 800 ms). Los Issues #27, #29 y #52 ya están cerrados.
+- Renovación automática del access token y revocación de sesión (quedan para el Sprint 3: al vencer, se vuelve a iniciar sesión).
 - Política PSM-11 sin responsable: la asignación queda por definir.
 
 **Cambios en el equipo:** Ale dejó el curso durante el Sprint 2 y Daniela poco después; sus Issues pasaron a Gonzalo y Jonathan (ver Daily 3 y Daily 4).
@@ -92,7 +95,7 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 ---
 
 ### Sprint Retrospective (Sprint 2)
-Se registró en el tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322). Estas son sus tarjetas:
+**Estado:** la reunión de Retrospectiva con el equipo todavía no se celebró. El tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322) se armó de antemano con tarjetas propuestas a partir de lo documentado durante el Sprint (Dailies, Issues y Pull Requests). Son una base de discusión: el equipo las confirma, corrige o descarta en la reunión, y ahí se registran participantes, fecha y acuerdos. Tarjetas propuestas:
 
 **Salió bien**
 - Definir primero la base de red y su contrato (`ApiClient`, `TokenStorage`, `SessionManager`) permitió que login, usuarios y recursos avanzaran en paralelo.
@@ -116,15 +119,15 @@ Se registró en el tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)]
 ---
 
 ### Definition of Done (Sprint 2)
-Estado al 14/10/2026:
+Estado al 15/10/2026:
 
-- [ ] La app compila, genera el APK y se conecta al backend desplegado por HTTPS. *(Compila en el CI y se conecta al servidor; falta publicar el APK.)*
+- [x] La app compila, genera el APK y se conecta al backend desplegado por HTTPS. *(APK 0.2.0 firmado publicado en la release `v0.2.0-sprint2`.)*
 - [x] Login real con JWT y CRUD de Recursos y de Usuarios funcionando contra la API.
-- [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman). *(Pasan 113 JVM y 7 Espresso; Newman tiene 3 fallas de tiempo en el login, Issue #53.)*
+- [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman). *(Pasan 113 JVM y 21 instrumentados; Newman: 204 de 208 comprobaciones, con 4 fallas de tiempo en login y alta de usuario, Issue #53.)*
 - [ ] Cada integrante es autor de al menos un test automatizado y de un hallazgo de accesibilidad. *(Falta verificar los aportes de Gerardo y de Roni.)*
 - [ ] Todos los integrantes tienen commits propios en `main`. *(Falta verificarlo para quienes siguen en el equipo.)*
 - [x] Wiki actualizada: Scrum, Testing y Ciberseguridad. *(Publicadas, junto con la Bitácora.)*
-- [ ] Release publicada con el APK y video grupal enlazado.
+- [ ] Release publicada con el APK y video grupal enlazado. *(Release y APK publicados; falta el video grupal.)*
 
 ---
 
