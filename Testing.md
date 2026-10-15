@@ -1,10 +1,104 @@
-# Testing — Sprint 1
+# Testing — EduTools Mobile
 
-**Proyecto:** EduTools Mobile · **Equipo:** DEV6 · **Sprint:** 1 (Evidencia 2)
+**Proyecto:** EduTools Mobile · **Equipo:** DEV6 · **Sprints:** 1 (Evidencia 2) y 2 (Evidencia 3)
 **Repositorio:** `ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6`
-**API consumida:** `ISPC-TSDWAD/ModPWeb--Dev6` (Django REST Framework + MySQL)
+**API consumida:** `ISPC-TSDWAD/ModPWeb--Dev6` (Django REST Framework + MySQL), desplegada en https://dev6.pythonanywhere.com
+
+Esta página es el punto de entrada a la documentación de calidad. Primero va el **Sprint 2** (estado actual); el **Sprint 1** se conserva más abajo como historial.
 
 ---
+
+# Sprint 2 — Evidencia 3
+
+Equipo activo en el Sprint 2: Gonzalo Velasco, Jonathan Guillén, Gerardo Romero y Roni Duncan (Ale y Daniela dejaron el curso, ver [Scrum](Scrum)). Las cifras de esta página salen de los reportes y archivos enlazados; lo que no se ejecutó figura como **pendiente**.
+
+## S2.1 Estrategia de automatización
+
+Se automatiza lo repetitivo y determinista: validaciones, contratos de la API, manejo de errores HTTP y flujos críticos de formulario. Se prueba a mano lo que depende de una persona o de un dispositivo: escucha con TalkBack, usabilidad, fuente y pantalla máximas y compatibilidad con Android 5.
+
+| Capa | Herramienta | Qué cubre | Cantidad |
+|:---|:---|:---|:---|
+| Unitaria local (JVM) | JUnit 4 | Validadores, JWT, sesión, mappers, callbacks, tema y vista previa de recursos | **113 tests** en total (incluye la capa de red) |
+| Integración de red | MockWebServer + Retrofit | Parseo, errores HTTP, token y contrato de recursos y usuarios sin red real | 18 de los 113 (`AuthRepositoryTest`, `UsuarioApiTest`, `RecursoApiTest`) |
+| API externa (caja negra) | Postman + Newman | CRUD de recursos y usuarios, login, roles y negativos 400/401/403/404 contra el servidor desplegado | 24 requests, 114 assertions |
+| UI instrumentada | Espresso + Screen Objects + `AccessibilityChecks` | Login, Contacto y Registro (3 flujos críticos) y estructura de accesibilidad | 7 tests |
+| Sistema (UI Automator) | — | No hay flujo automatizado, ver S2.6 | 0 |
+| E2E con Appium | — | Deseable; no se implementó | 0 |
+| Accesibilidad | Accessibility Test Framework, Accessibility Scanner, revisión manual | Pantallas principales | Ver S2.5 |
+
+## S2.2 Documentación y trazabilidad
+
+- [Plan de pruebas](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/testing/Plan_de_Pruebas.md)
+- [Planilla de Test Cases](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/testing/Planilla_Test_Cases.csv): 28 casos con tipo de testing, capa, ¿automatizable? con justificación, herramienta, ID del test, responsable y frecuencia.
+- [Matriz de trazabilidad](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/testing/Matriz_Trazabilidad.md): Historia de Usuario → caso → test (`Clase#método`) → resultado → bug.
+- [Informe de accesibilidad](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/testing/Informe_Accesibilidad.md)
+- [Resultados de API](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/testing/RESULTADOS_API.md) y [colección Postman v2.1](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/tree/main/tests/api)
+- [Pruebas unitarias](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/PRUEBAS_UNITARIAS.md), [evidencia Espresso](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/EVIDENCIA_ESPRESSO.md) y [pruebas manuales en celular](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/PRUEBAS_MANUALES.md)
+- [Issues](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues) (etiquetas `automatización`, `accesibilidad` y `bug`) y [tablero del repositorio](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/projects)
+- Seguridad: los casos basados en políticas están en la [Wiki de Ciberseguridad](Ciberseguridad) y la verificación en el servidor desplegado en [Verificación del despliegue](Verificacion-Despliegue-2026-10-14).
+
+## S2.3 Cómo ejecutar las pruebas
+
+Requisitos: JDK 17, Android SDK 34, Gradle Wrapper 8.1, celular o emulador Android 5.0+ para Espresso y Node.js para Newman. La ruta del SDK va en `local.properties`, que Git ignora; no se publican credenciales ni tokens.
+
+```powershell
+# Unitarias + red, cobertura, lint y compilación de los APK
+.\gradlew.bat testDebugUnitTest jacocoTestReport lintDebug assembleDebug assembleDebugAndroidTest
+
+# Espresso (con el dispositivo conectado, desbloqueado y con animaciones desactivadas)
+.\gradlew.bat installDebug installDebugAndroidTest
+adb shell am instrument -w -r ar.edu.ispc.edutools.test/androidx.test.runner.AndroidJUnitRunner
+
+# API externa
+node tests/api/ejecutar_newman.cjs
+```
+
+`gradlew connectedAndroidTest` no se usa: con el plugin de Android 8.1.4 falla antes de instalar la app (ver [evidencia Espresso](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/EVIDENCIA_ESPRESSO.md)). Para Newman, el entorno privado se prepara según el [README de API](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/tests/api/README.md).
+
+## S2.4 Resultados
+
+| Capa | Resultado | Fecha | Evidencia |
+|:---|:---|:---|:---|
+| JVM y red simulada | **113 tests, 0 fallas, 0 errores** | 14/10/2026 | [Detalle](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/PRUEBAS_UNITARIAS.md) · reporte de Gradle y CI en verde |
+| UI instrumentada | **7 tests, 0 fallas** en 23,5 s (Motorola moto g85, Android 16), `AccessibilityChecks` activo sin supresiones | 14/10/2026 | [Reporte HTML](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/evidencias/espresso-14-10.html) |
+| API externa | 24 requests, 114 assertions: **111 pasaron, 3 fallaron por tiempo (SLA de login < 800 ms)**; 0 fallas funcionales o de contrato | 13/10/2026 | [Reporte sanitizado](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/tests/api/reporte_newman.json) |
+| Cobertura JVM | 282 de 1049 líneas (26,9%), incluye Activities y adapters | 14/10/2026 | Reporte JaCoCo de Gradle; mide solo los tests JVM, no Espresso. No se recalculó con el tema y la vista previa |
+| Lint | 0 errores, 45 advertencias | 13/10/2026 | Reporte de Gradle |
+| Manuales en celular | 9 casos OK (Samsung SM-A546E contra el servidor): login admin y asesor, 401, datos móviles, cierre de sesión, contraseña débil, sesión cifrada | Sprint 2 | [Pruebas manuales](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/pruebas/PRUEBAS_MANUALES.md) |
+| Manuales de tema y vista previa | Casos 10–18 **pendientes** de ejecutar en el celular, en tema claro y oscuro | — | Mismo archivo |
+
+El historial de ejecuciones está en [GitHub Actions](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/actions): tests JVM, cobertura, lint y compilación en cada PR a `develop` y `main`, con los reportes y APK como artifacts durante 14 días. El workflow no ejecuta Espresso.
+
+El Issue #53 registra una corrida ampliada de Newman con 4 fallas de tiempo y 0 funcionales. Su reporte todavía no está publicado en `main`; el reporte enlazado arriba es el vigente.
+
+## S2.5 Accesibilidad
+
+- Auditoría con Accessibility Scanner de Jonathan: 3 hallazgos corregidos y re-escaneo sin sugerencias (Issue #39).
+- Revisión de Gonzalo del 14/10: 3 hallazgos corregidos (Issues #49 encabezados, #50 regiones de anuncio y #51 etiqueta cortada con fuente al 200%).
+- Hallazgo abierto: [#52](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues/52) (listas de Recursos y Usuarios sin etiqueta durante la carga, detectado por `AccessibilityChecks`); la corrección está pendiente de integrar en `main`.
+- Pendiente: escucha con TalkBack del flujo Login → Home → Recursos → Detalle, Scanner en las pantallas restantes, fuente y pantalla máximas en todas, orientación horizontal y compatibilidad en API 21/22. Los chequeos automáticos no reemplazan estas pruebas manuales.
+
+Detalle en el [Informe de accesibilidad](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/main/docs/testing/Informe_Accesibilidad.md) y en los [Issues con etiqueta accesibilidad](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues?q=label%3Aaccesibilidad).
+
+## S2.6 Qué no se automatizó y por qué
+
+- **UI Automator / sistema:** la app no pide permisos de cámara, ubicación ni notificaciones. Desde el detalle de un recurso (vista previa) abre enlaces HTTPS en el navegador, siempre con un diálogo de confirmación; ese flujo se verifica a mano (casos 15 y 17) y queda como candidato a automatizar.
+- **Appium (E2E):** es deseable y no se hizo; el flujo smoke se cubrió a mano en el celular.
+- **Escucha con TalkBack y usabilidad:** exploratorias y dependientes de una persona; no son deterministas.
+- **Tema claro/oscuro y vista previa:** los tests JVM cubren las reglas (modo de tema, qué contenido se bloquea, qué enlaces se abren); no hay test instrumentado de las pantallas, y la comprobación visual está pendiente en el celular.
+
+## S2.7 Bugs y hallazgos abiertos
+
+| Issue | Tipo | Resumen | Estado |
+|:---|:---|:---|:---|
+| [#52](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues/52) | Accesibilidad | Listas sin etiqueta durante la carga | Abierto |
+| [#53](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues/53) | Bug | Login y alta de usuario exceden el SLA de 800 ms | Abierto; falta separar la latencia de red de la del servidor |
+
+---
+
+# Sprint 1 — Evidencia 2 (historial)
+
+Lo que sigue es la entrega original del Sprint 1, sin cambios: Plan de Pruebas, planilla de casos (entonces planificada) y reporte de bugs. Las pruebas del Sprint 2 reemplazan lo que allí figura como pendiente.
 
 ## 1. Plan de Pruebas
 
@@ -145,20 +239,3 @@ En el Sprint 1 no se registran defectos porque la planilla se entrega en estado 
 | Tablero Kanban con los casos y defectos | *(pegar enlace al Project del repositorio)* |
 
 ---
-
-## 5. Sprint 2: ejecucion de las pruebas
-
-Estado al 13/10/2026. El detalle de cada capa esta en el repositorio de la app, dentro de `docs/pruebas/`.
-
-| Capa | Herramienta | Resultado | Detalle |
-|:---|:---|:---|:---|
-| Unitarias | JUnit 4 | **78 tests, 0 fallas** (`testDebugUnitTest`) | [PRUEBAS_UNITARIAS.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_UNITARIAS.md) |
-| Red | MockWebServer | Incluida en las 78: `AuthRepository` (5), `UsuarioApi` (5), `AuthInterceptor` (3), `ApiErrorMapper` (11) | Mismo archivo |
-| Interfaz | Espresso con `AccessibilityChecks` | 4 tests en 3 flujos (acceso, contacto y registro), 0 errores de accesibilidad. Ejecuto Gonzalo Velasco el 12/10 en un Motorola moto g85 | [EVIDENCIA_ESPRESSO.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/EVIDENCIA_ESPRESSO.md) |
-| Manuales en celular | Samsung SM-A546E contra `https://dev6.pythonanywhere.com` | 9 casos, todos OK: login admin y asesor, 401, datos moviles, cierre de sesion, contrasena debil, sesion cifrada que sobrevive al cierre de la app y borrado al cerrar sesion | [PRUEBAS_MANUALES.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) |
-| Accesibilidad | Accessibility Scanner | Hallazgos corregidos y re-escaneo sin sugerencias (Issue #39) | [INFORME_ACCESIBILIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/accesibilidad/INFORME_ACCESIBILIDAD.md) |
-| Seguridad del backend | Django `manage.py test` | 27 tests, todos OK (21 de seguridad) | Wiki de Ciberseguridad, seccion 5 |
-| API | Postman con Newman | Pendiente (Issue #27) | |
-
-Los casos de seguridad basados en politicas (CS-01 a CS-04) estan en la seccion 6.4 de la Wiki de Ciberseguridad.
-

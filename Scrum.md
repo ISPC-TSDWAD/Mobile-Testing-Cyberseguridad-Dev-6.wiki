@@ -67,13 +67,46 @@ Planificamos el Sprint para cerrar las tres devoluciones ademas del incremento n
 
 ---
 
+### Sprint Review (Sprint 2)
+**Fecha y asistentes:** a completar por el Scrum Master cuando se registre la reunión. Lo que sigue es el estado de la entrega al 14/10/2026, tomado de los repositorios, el CI y los Issues.
+
+**Entregado y verificado**
+- **App móvil:** login real con JWT y roles leídos del token, CRUD de Usuarios (solo admin; el asesor recibe 403), CRUD de Recursos contra la API, Registro con botón y contraseña robusta, token en `EncryptedSharedPreferences` y sesión que se restaura al abrir la app (Issues #22 a #26).
+- **Tema y vista previa (PR #48):** selector Claro / Oscuro / Según el sistema, guardado y aplicado a todas las pantallas, y vista previa del contenido HTML y del enlace en el detalle del recurso, con WebView sin JavaScript ni acceso a archivos y enlaces solo HTTPS. Revisado y aprobado por Gonzalo.
+- **Backend:** campos de privilegio de solo lectura, `is_staff` y `rol` como claims del JWT, `set-role` solo para admin, protección de perfiles ajenos y copia de plantillas con los cambios del asesor. Desplegado en PythonAnywhere desde `main` (`9d12b47`); la [verificación en el servidor](Verificacion-Despliegue-2026-10-14) dio 29 comprobaciones OK, 0 fallas y 1 omitida.
+- **Ciberseguridad:** políticas con responsable y frecuencia de revisión, relación con los requerimientos, autorización por rol, logs y casos de prueba, en la [Wiki de Ciberseguridad](Ciberseguridad) (Issue #30).
+- **Testing:** 113 tests JVM, 7 tests Espresso con `AccessibilityChecks`, colección Postman con Newman (24 requests, 114 assertions), planilla de 28 casos, matriz de trazabilidad e informe de accesibilidad. Detalle en [Testing](Testing).
+- **CI:** el workflow de GitHub Actions corre en verde sobre `develop` y `main`.
+- **Milestone "Sprint 2 - Evidencia 3":** 23 Issues cerrados y 9 abiertos.
+
+**Quedó pendiente (se arrastra o se asigna)**
+- APK y release publicados, y video grupal de 3 minutos (Issue #31).
+- Escucha con TalkBack, Accessibility Scanner en las pantallas restantes y compatibilidad en API 21/22.
+- Casos manuales 10 a 18 (tema y vista previa) en el celular, en claro y oscuro.
+- Issues #27, #28 y #29 de QA, hallazgo de accesibilidad #52 y bug de latencia #53 (login y alta de usuario sobre los 800 ms).
+- Renovación automática del access token (queda para el Sprint 3: al vencer, se vuelve a iniciar sesión).
+- Política PSM-11 sin responsable: la asignación queda por definir.
+
+**Cambios en el equipo:** Ale dejó el curso durante el Sprint 2 y Daniela poco después; sus Issues pasaron a Gonzalo y Jonathan (ver Daily 3 y Daily 4).
+
+---
+
+### Sprint Retrospective (Sprint 2)
+La retrospectiva se registra en el tablero [Retrospectiva Sprint 2 - DEV6 EduTools (IdeaBoardz)](https://ideaboardz.com/for/Retrospectiva%20Sprint%202%20-%20DEV6%20EduTools/5836322).
+
+**Participantes y conclusiones:** a completar por el Scrum Master con lo que el equipo dejó en el tablero.
+
+---
+
 ### Definition of Done (Sprint 2)
-- [ ] La app compila, genera el APK y se conecta al backend desplegado por HTTPS.
-- [ ] Login real con JWT y CRUD de Recursos y de Usuarios funcionando contra la API.
-- [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman).
-- [ ] Cada integrante es autor de al menos un test automatizado y de un hallazgo de accesibilidad.
-- [ ] Todos los integrantes tienen commits propios en `main`.
-- [ ] Wiki actualizada: Scrum, Testing y Ciberseguridad.
+Estado al 14/10/2026:
+
+- [ ] La app compila, genera el APK y se conecta al backend desplegado por HTTPS. *(Compila en el CI y se conecta al servidor; falta publicar el APK.)*
+- [x] Login real con JWT y CRUD de Recursos y de Usuarios funcionando contra la API.
+- [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman). *(Pasan 113 JVM y 7 Espresso; Newman tiene 3 fallas de tiempo en el login, Issue #53.)*
+- [ ] Cada integrante es autor de al menos un test automatizado y de un hallazgo de accesibilidad. *(Falta verificar los aportes de Gerardo y de Roni.)*
+- [ ] Todos los integrantes tienen commits propios en `main`. *(Falta verificarlo para quienes siguen en el equipo.)*
+- [ ] Wiki actualizada: Scrum, Testing y Ciberseguridad. *(Testing y Ciberseguridad al día; en Scrum falta registrar los datos de la Review y de la Retro.)*
 - [ ] Release publicada con el APK y video grupal enlazado.
 
 ---

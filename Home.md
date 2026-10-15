@@ -16,6 +16,7 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 | Rutas, roles y errores de la API | [Endpoints-API](Endpoints-API) · [ENDPOINTS.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/api/ENDPOINTS.md) |
 | Evidencia de seguridad (403, claims, HTTPS) | [Ciberseguridad](Ciberseguridad) |
 | Ceremonias Scrum del Sprint 2 | [Scrum](Scrum) |
+| Bitácora: notas, devoluciones y documentos de trabajo | [Bitacora](Bitacora) |
 | Plan de pruebas y resultados | [Testing](Testing) · [Pruebas manuales](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_MANUALES.md) · [Pruebas unitarias](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/PRUEBAS_UNITARIAS.md) · [Espresso](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/pruebas/EVIDENCIA_ESPRESSO.md) |
 | Informe de accesibilidad | [INFORME_ACCESIBILIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/accesibilidad/INFORME_ACCESIBILIDAD.md) |
 | Guion del video de seguridad | [GUION_VIDEO_SEGURIDAD.md](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/blob/develop/docs/seguridad/GUION_VIDEO_SEGURIDAD.md) |
@@ -31,6 +32,7 @@ Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Ka
 - [Historias de Usuario](Historias-de-Usuario) — Product Backlog movil, criterios de aceptacion y tareas tecnicas.
 - [Ceremonias Scrum](Scrum) — Bitacora de reuniones: Sprint Planning, Dailies, Review y Retrospectiva.
 - [Requerimientos del Sistema](Requerimientos) — Requerimientos funcionales y no funcionales del cliente movil.
+- [Bitácora](Bitacora) — Registro de reuniones, devoluciones docentes, documentos colaborativos y evidencias de verificación.
 
 ### 2. Project Charter (PMI)
 - **Criterios de Exito:** Entregar la estructura de navegacion completa en Android con las diez Activities alcanzables, el Plan de Pruebas con sus casos planificados, la documentacion de ciberseguridad y commits propios de todos los integrantes en la rama de entrega.
@@ -86,7 +88,7 @@ Mobile-Testing-Cyberseguridad-Dev-6/
 
 ## Equipo DEV6 - Roles y Responsabilidades
 
-Los roles rotan por modulo. En Programador Web el Scrum Master fue Jonathan; en este modulo lo toma Gonzalo.
+Los roles rotan por modulo. En Programador Web el Scrum Master fue Jonathan; en este modulo lo toma Gonzalo. Ale Corva y Daniela Salvo dejaron el curso durante el Sprint 2; sus tareas pasaron a Gonzalo y Jonathan (ver [Scrum](Scrum)).
 
 | Integrante | Rol Principal | Enfoque |
 | :--- | :--- | :--- |
@@ -110,4 +112,4 @@ Los roles rotan por modulo. En Programador Web el Scrum Master fue Jonathan; en 
 > Trabajamos con dos repositorios bajo la misma Organizacion. La gestion del proyecto se concentra en este, que es donde se construye la aplicacion movil.
 
 ---
-*Wiki mantenida por el equipo DEV6. Ultima actualizacion: Sprint 1 (Evidencia 2).*
+*Wiki mantenida por el equipo DEV6. Ultima actualizacion: Sprint 2 (Evidencia 3), 14/10/2026.*
