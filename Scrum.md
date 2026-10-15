@@ -123,7 +123,7 @@ Estado al 14/10/2026:
 - [ ] Todos los tests automatizados pasan (unitarios, red, Espresso y Postman con Newman). *(Pasan 113 JVM y 7 Espresso; Newman tiene 3 fallas de tiempo en el login, Issue #53.)*
 - [ ] Cada integrante es autor de al menos un test automatizado y de un hallazgo de accesibilidad. *(Falta verificar los aportes de Gerardo y de Roni.)*
 - [ ] Todos los integrantes tienen commits propios en `main`. *(Falta verificarlo para quienes siguen en el equipo.)*
-- [ ] Wiki actualizada: Scrum, Testing y Ciberseguridad. *(Testing, Ciberseguridad, Scrum y Bitácora al día; falta publicar el APK y el video.)*
+- [x] Wiki actualizada: Scrum, Testing y Ciberseguridad. *(Publicadas, junto con la Bitácora.)*
 - [ ] Release publicada con el APK y video grupal enlazado.
 
 ---
