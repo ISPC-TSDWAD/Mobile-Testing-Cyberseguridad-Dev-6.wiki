@@ -71,3 +71,14 @@ Cada fila enlaza a commits, Pull Requests o Issues de `main`. Es una guía para 
 | Roni Duncan | Documentación de testing y README del Sprint 2, commit [`cc0c802`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/cc0c802) | Colección Postman v2.1, entorno y generador: [`2b23a74`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/2b23a74), [`7bb0df3`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/7bb0df3), [`bf632d6`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/bf632d6) | Pendiente de reportar ([#28](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/issues/28)) | SEC-04 |
 
 Otros commits de Roni en `main`: plan de pruebas [`c37c6e8`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/c37c6e8), informe de accesibilidad [`a71387c`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/a71387c), matriz de trazabilidad [`da29ace`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/da29ace), índice de testing [`d7fb709`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/d7fb709). Esos commits se hicieron con un correo sin vincular a GitHub, por eso el contador de contributors solo muestra el commit posterior a la vinculación ([`cc0c802`](https://github.com/ISPC-TSDWAD/Mobile-Testing-Cyberseguridad-Dev-6/commit/cc0c802)). Se listan acá para dejar constancia de su autoría.
+
+## 8. Coordinación del equipo (capturas reales)
+
+Capturas de los canales que usa el equipo para coordinarse: llamada de voz en Discord y el grupo de WhatsApp «TDWA - PIntegrador». Documentan el trabajo conjunto durante el Sprint 2. **No reemplazan el registro de la Review ni de la Retrospective**, que se agrega en [Scrum](Scrum) cuando se celebren.
+
+| Captura | Qué muestra |
+|:---|:---|
+| ![Llamada en Discord](evidencias/discord-llamada-equipo.png) | Canal de voz del servidor del curso con Gonzalo (g0ni) y Jonathan en llamada. |
+| ![Video de la guía multimedia](evidencias/whatsapp-grupo-video-guia.png) | Gerardo comparte el video de recorrido de la app y consulta si está bien; Gonzalo pide los mensajes por escrito. |
+| ![Commit de Roni](evidencias/whatsapp-grupo-commit-roni.png) | Revisión de la autoría de un commit de Roni en `main` (índice de la carpeta de testing) y pedido de que vincule su cuenta de GitHub. |
+| ![Emulador de Roni](evidencias/whatsapp-grupo-emulador.png) | Roni cuenta que no le funciona el emulador ni el del celular y pide ayuda; Jonathan comparte las cuentas de prueba para entrar a la app. |
