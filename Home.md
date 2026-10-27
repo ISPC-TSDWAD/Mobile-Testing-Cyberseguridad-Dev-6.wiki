@@ -4,6 +4,9 @@
 
 Este repositorio concentra la aplicacion movil y la gestion del Proyecto ABP (Kanban, Issues y Milestones), ademas de las evidencias de Testeador de Software y Ciberseguridad.
 
+## [Documento Oficial ABP](https://docs.google.com/document/d/1SMHAiaxJL0P1SoWt0P7Og2W3ODTRK03S/edit?usp=sharing&ouid=114526127389707204836&rtpof=true&sd=true)
+## [Poster Oficial ABP](https://drive.google.com/file/d/1-lay_i_HQYj0Z6Qb4wJfj0lYK-8SciDQ/view?usp=sharing)
+
 ---
 
 ## Accesos rapidos para la defensa
